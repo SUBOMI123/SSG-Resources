@@ -74,7 +74,7 @@ The public site lives in `src/app/(store)` with its own stylesheet (`store.css`)
 
 - Design rules, tokens and copy guidance: `.claude/skills/ssg-ui` (with `.claude/skills/frontend-design`)
 - Business facts (address, delivery areas, payment methods, suppliers, minimum order, proof figures): `src/content/site.ts`. Empty fields are hidden, so only fill in what's true.
-- Categories, buyer-facing product names, uses, specs and photos: `src/content/catalog.ts`, keyed by SKU. Which products show, and in-stock status, come from admin.
+- The product list itself (slugs, names, categories, uses, specs, photos): `src/content/catalog.ts`. Add or remove a product there. The storefront never reads the database, so it stays up when the database is down; admin is separate and still needs `DATABASE_URL`.
 - Solutions, buyer types, order steps and the "stock next" lines: `src/content/marketing.ts`.
 - Images: `public/images/`, with sources and licence status in `public/images/README.md`.
 - Motion and UI libraries: Motion, Lenis, Embla Carousel, react-fast-marquee, NumberFlow, Lucide icons.

@@ -22,7 +22,9 @@ export interface Category {
 }
 
 export interface ProductContent {
-  /** The name buyers see. Falls back to the database name. */
+  /** The URL slug, /products/<slug>. Don't change it once live: links and search results use it. */
+  slug: string;
+  /** The name buyers see. */
   displayName: string;
   category: string;
   kind: ProductKind;
@@ -86,6 +88,7 @@ export const FALLBACK_CATEGORY = "more-materials";
  */
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
   "2MM_P": {
+    slug: "2mm-p",
     displayName: "Bitumen membrane P · 2 mm",
     category: "waterproofing-membranes",
     kind: "membrane",
@@ -100,6 +103,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     image: MEMBRANE_ROLL,
   },
   "3MM_P": {
+    slug: "3mm-p",
     displayName: "Bitumen membrane P · 3 mm",
     category: "waterproofing-membranes",
     kind: "membrane",
@@ -114,6 +118,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     image: MEMBRANE_ROLL,
   },
   "4MM_P": {
+    slug: "4mm-p",
     displayName: "Bitumen membrane P · 4 mm",
     category: "waterproofing-membranes",
     kind: "membrane",
@@ -128,6 +133,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     image: MEMBRANE_ROLL,
   },
   "2MM_F": {
+    slug: "2mm-f",
     displayName: "Bitumen membrane F · 2 mm",
     category: "waterproofing-membranes",
     kind: "membrane",
@@ -142,6 +148,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     image: MEMBRANE_ROLL,
   },
   "3M_MINERAL": {
+    slug: "3m-mineral",
     displayName: "Mineral-finish cap roll",
     category: "mineral-finish-rolls",
     kind: "mineral",
@@ -155,6 +162,7 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     image: { src: "/images/solutions/exposed-roof.webp", alt: "Flat roof finished with green mineral-surfaced membrane" },
   },
   PRIMER: {
+    slug: "primer",
     displayName: "Bitumen primer",
     category: "primers",
     kind: "primer",

@@ -126,7 +126,7 @@ export default async function HomePage() {
                   </dd>
                 </div>
                 <div>
-                  <dt>Thicknesses in stock</dt>
+                  <dt>Thicknesses</dt>
                   <dd>
                     <ul className="s-chips">
                       {thicknesses.map((mm) => (
