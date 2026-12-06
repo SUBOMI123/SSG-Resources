@@ -8,27 +8,34 @@ function sanitizePhoneNumber(value: string) {
   return value.replace(/\D/g, "");
 }
 
-export function getBusinessWhatsAppDisplayNumber() {
+/**
+ * The business WhatsApp number from BUSINESS_WHATSAPP_NUMBER. In development a dummy
+ * number stands in; in production an unset number returns null, so pages hide their
+ * WhatsApp buttons instead of crashing or sending buyers to a number nobody reads.
+ * `npm run release:check:prod` and /api/health flag the missing setting.
+ */
+export function getBusinessWhatsAppDisplayNumber(): string | null {
   const configured = process.env.BUSINESS_WHATSAPP_NUMBER?.trim();
   if (configured) {
     return configured;
   }
 
   if (process.env.NODE_ENV === "production") {
-    throw new Error("BUSINESS_WHATSAPP_NUMBER_NOT_CONFIGURED");
+    return null;
   }
 
   return DEFAULT_WHATSAPP_NUMBER;
 }
 
-export function getBusinessWhatsAppNumber() {
-  return sanitizePhoneNumber(getBusinessWhatsAppDisplayNumber());
+export function getBusinessWhatsAppNumber(): string | null {
+  const display = getBusinessWhatsAppDisplayNumber();
+  return display ? sanitizePhoneNumber(display) : null;
 }
 
 export function buildCheckoutWhatsAppUrl(order: Pick<
   OrderPublicSummary,
   "reference" | "customer_name" | "customer_phone" | "delivery_address" | "total" | "items"
->) {
+>): string | null {
   const lines = [
     `Hello SSG Resources, I want to confirm this order.`,
     "",
@@ -47,5 +54,6 @@ export function buildCheckoutWhatsAppUrl(order: Pick<
     "Please confirm payment and delivery.",
   ];
 
-  return `https://wa.me/${getBusinessWhatsAppNumber()}?text=${encodeURIComponent(lines.join("\n"))}`;
+  const number = getBusinessWhatsAppNumber();
+  return number ? `https://wa.me/${number}?text=${encodeURIComponent(lines.join("\n"))}` : null;
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { OrderSummary } from "@/components/store/OrderSummary";
-import { WhatsAppIcon } from "@/components/store/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/store/WhatsAppLink";
 import { buildWhatsAppLink, site } from "@/content/site";
 import { getOrderByReference } from "@/lib/orders";
 
@@ -35,15 +35,12 @@ export default async function OrderTrackingPage({ params }: OrderPageProps) {
             up from there.
           </p>
           <div className="s-btn-row">
-            <a
+            <WhatsAppLink
               className="s-btn s-btn-lg"
               href={buildWhatsAppLink(`Hello ${site.name}, I'm asking about order ${order.reference}.`)}
-              target="_blank"
-              rel="noreferrer"
             >
-              <WhatsAppIcon />
               Message us about this order
-            </a>
+            </WhatsAppLink>
             <Link href="/products" className="s-btn s-btn-outline s-btn-lg">
               Keep shopping
             </Link>

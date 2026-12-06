@@ -5,7 +5,7 @@ import { buildWhatsAppLink, site } from "@/content/site";
 import { JsonLd, organizationData } from "@/components/store/JsonLd";
 import { ProductShelf } from "@/components/store/ProductShelf";
 import { fromPriceDetail, RoofSection, type RoofLayerLabel } from "@/components/store/RoofSection";
-import { WhatsAppIcon } from "@/components/store/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/store/WhatsAppLink";
 import { formatNaira } from "@/lib/format";
 import { listCategorySummaries, listStoreProducts } from "@/lib/storefront";
 
@@ -161,10 +161,9 @@ export default async function HomePage() {
             </ul>
           </div>
           <div>
-            <a className="s-btn s-btn-lg" href={buildWhatsAppLink(QUOTE_MESSAGE)} target="_blank" rel="noreferrer">
-              <WhatsAppIcon />
+            <WhatsAppLink className="s-btn s-btn-lg" href={buildWhatsAppLink(QUOTE_MESSAGE)}>
               Ask for a quote on WhatsApp
-            </a>
+            </WhatsAppLink>
           </div>
         </div>
       </section>

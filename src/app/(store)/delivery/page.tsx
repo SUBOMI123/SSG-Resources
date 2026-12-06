@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
-import { WhatsAppIcon } from "@/components/store/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/store/WhatsAppLink";
 import { buildWhatsAppLink, site } from "@/content/site";
 
 // Reads the WhatsApp number from the environment at request time.
@@ -68,15 +68,9 @@ export default function DeliveryPage() {
           For a whole roof or a big site, send the measurements on WhatsApp and we&apos;ll reply with a price for the lot.
         </p>
         <div className="s-btn-row s-stack-top">
-          <a
-            className="s-btn"
-            href={buildWhatsAppLink(`Hello ${site.name}, I have a question about delivery.`)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <WhatsAppIcon />
+          <WhatsAppLink href={buildWhatsAppLink(`Hello ${site.name}, I have a question about delivery.`)}>
             Ask about delivery on WhatsApp
-          </a>
+          </WhatsAppLink>
           <Link href="/products" className="s-btn s-btn-outline">
             Browse products
           </Link>

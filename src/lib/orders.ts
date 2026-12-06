@@ -323,7 +323,7 @@ async function createOrderInternal(input: {
               quantity: line.quantity,
               line_total: line.line_total,
             })),
-          }),
+          }) ?? "",
         },
       } satisfies CheckoutResponse;
     }, {

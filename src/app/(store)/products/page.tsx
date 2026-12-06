@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
 import { ProductShelf } from "@/components/store/ProductShelf";
-import { WhatsAppIcon } from "@/components/store/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/store/WhatsAppLink";
 import { buildWhatsAppLink, site } from "@/content/site";
 import { listCategorySummaries, listStoreProducts } from "@/lib/storefront";
 
@@ -67,15 +67,12 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               <Link href="/products" className="s-btn">
                 See all products
               </Link>
-              <a
+              <WhatsAppLink
                 className="s-btn s-btn-outline"
                 href={buildWhatsAppLink(`Hello ${site.name}, do you have ${query}?`)}
-                target="_blank"
-                rel="noreferrer"
               >
-                <WhatsAppIcon />
                 Ask on WhatsApp
-              </a>
+              </WhatsAppLink>
             </div>
           </div>
         ) : (

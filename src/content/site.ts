@@ -47,23 +47,20 @@ export const site: SiteFacts = {
 
 /**
  * The WhatsApp number buyers send orders to, from BUSINESS_WHATSAPP_NUMBER. Server only.
- * Falls back to a dummy number in development and throws in production, so a live
- * site never sends buyers to a number nobody reads.
+ * A dummy number in development; null in production when unset, and every WhatsApp
+ * button is then hidden rather than pointing at a number nobody reads.
  */
-export function getWhatsAppDisplayNumber(): string {
+export function getWhatsAppDisplayNumber(): string | null {
   return getBusinessWhatsAppDisplayNumber();
-}
-
-export function getWhatsAppDigits(): string {
-  return getBusinessWhatsAppNumber();
 }
 
 export function isWhatsAppConfigured(): boolean {
   return Boolean(process.env.BUSINESS_WHATSAPP_NUMBER?.trim());
 }
 
-export function buildWhatsAppLink(message: string): string {
-  return `https://wa.me/${getWhatsAppDigits()}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppLink(message: string): string | null {
+  const digits = getBusinessWhatsAppNumber();
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
 }
 
 /** Public base URL for canonical links, sitemap and structured data. */

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Breadcrumbs } from "@/components/store/Breadcrumbs";
-import { WhatsAppIcon } from "@/components/store/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/store/WhatsAppLink";
 import { buildWhatsAppLink, getWhatsAppDisplayNumber, isWhatsAppConfigured, site } from "@/content/site";
 
 // Reads the WhatsApp number from the environment at request time.
@@ -32,15 +32,9 @@ export default function ContactPage() {
       </header>
 
       <div className="s-prose">
-        <a
-          className="s-btn s-btn-lg"
-          href={buildWhatsAppLink(`Hello ${site.name}, `)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <WhatsAppIcon />
+        <WhatsAppLink className="s-btn s-btn-lg" href={buildWhatsAppLink(`Hello ${site.name}, `)}>
           Message us on WhatsApp
-        </a>
+        </WhatsAppLink>
 
         <dl className="s-facts s-stack-top">
           {isWhatsAppConfigured() ? (

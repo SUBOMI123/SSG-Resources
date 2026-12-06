@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/store/Breadcrumbs";
 import { JsonLd, productData } from "@/components/store/JsonLd";
 import { ProductShelf, StockStatus } from "@/components/store/ProductShelf";
 import { bandFor, ProductVisual } from "@/components/store/ProductVisual";
-import { WhatsAppIcon } from "@/components/store/WhatsAppIcon";
+import { WhatsAppLink } from "@/components/store/WhatsAppLink";
 import { buildWhatsAppLink, site } from "@/content/site";
 import { clip, formatNaira, formatUnit, STOCK_LABEL } from "@/lib/format";
 import { getStoreProduct, listStoreProducts } from "@/lib/storefront";
@@ -87,10 +87,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
             {product.stock === "out" ? (
               <div className="s-btn-row s-stack-top">
-                <a className="s-btn s-btn-lg" href={askLink} target="_blank" rel="noreferrer">
-                  <WhatsAppIcon />
+                <WhatsAppLink className="s-btn s-btn-lg" href={askLink}>
                   Ask when it&apos;s back on WhatsApp
-                </a>
+                </WhatsAppLink>
               </div>
             ) : (
               <AddToOrder
@@ -107,7 +106,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               />
             )}
 
-            {product.stock !== "out" ? (
+            {product.stock !== "out" && askLink ? (
               <p className="s-small s-muted s-stack-top">
                 Need a lot of these, or not sure how many?{" "}
                 <a className="s-link" href={askLink} target="_blank" rel="noreferrer">
