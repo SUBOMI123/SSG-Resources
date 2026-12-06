@@ -1,11 +1,14 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Breadcrumbs } from "@/components/store/Breadcrumbs";
-import { ProductShelf } from "@/components/store/ProductShelf";
+import { PageHero } from "@/components/store/PageHero";
+import { RevealGroup, RevealItem } from "@/components/store/motion/Reveal";
+import { ProductCard } from "@/components/store/ProductCard";
 import { getCategory } from "@/content/catalog";
 import { site } from "@/content/site";
-import { clip, formatNaira } from "@/lib/format";
+import { clip } from "@/lib/format";
 import { listStoreProducts } from "@/lib/storefront";
 
 export const dynamic = "force-dynamic";
@@ -26,12 +29,9 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const { slug } = await params;
   const data = await load(slug);
   if (!data) return { title: "Category not found", robots: { index: false } };
-
-  const fromPrice = Math.min(...data.products.map((product) => product.price));
-  const places = site.deliveryAreas.length ? ` Delivery to ${site.deliveryAreas.join(", ")}.` : "";
   return {
-    title: `${data.category.name}: prices from ${formatNaira(fromPrice)}`,
-    description: clip(`${data.category.intro}${places}`, 160),
+    title: `${data.category.name}, wholesale`,
+    description: clip(`${data.category.intro} Trade quotes from ${site.name}.`, 160),
     alternates: { canonical: `/categories/${slug}` },
   };
 }
@@ -40,27 +40,39 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const { slug } = await params;
   const data = await load(slug);
   if (!data) notFound();
-
   const { category, products } = data;
 
   return (
-    <div className="s-wrap">
-      <header className="s-page-head">
-        <Breadcrumbs
-          items={[
-            { name: "Home", path: "/" },
-            { name: "Products", path: "/products" },
-            { name: category.name, path: `/categories/${category.slug}` },
-          ]}
-        />
-        <h1 className="s-h1">
-          {category.name}
-        </h1>
-        <p className="s-lead">{category.intro}</p>
-      </header>
-      <div className="s-pad-bottom">
-        <ProductShelf products={products} context={`cat-${category.slug}`} headingLevel={2} showCategory={false} />
-      </div>
-    </div>
+    <>
+      <PageHero
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: category.name, path: `/categories/${category.slug}` },
+        ]}
+        eyebrow={`${products.length} ${products.length === 1 ? "product" : "products"}`}
+        title={category.name}
+        lead={category.intro}
+        image={category.image}
+      >
+        <div className="s-btn-row">
+          <Link href="/quote" className="s-btn s-btn-signal s-btn-lg">
+            Quote this range <ArrowUpRight size={20} aria-hidden="true" />
+          </Link>
+        </div>
+      </PageHero>
+
+      <section className="s-section s-section-light">
+        <div className="s-wrap">
+          <RevealGroup as="ul" className="s-pgrid">
+            {products.map((product, index) => (
+              <RevealItem as="li" key={product.slug}>
+                <ProductCard product={product} priority={index < 3} />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+    </>
   );
 }

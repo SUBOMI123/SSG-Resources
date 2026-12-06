@@ -3,14 +3,12 @@ import {
   FALLBACK_CATEGORY,
   PRODUCT_CONTENT,
   type Category,
-  type DrawingKind,
+  type ProductKind,
 } from "@/content/catalog";
 import { prisma } from "@/lib/db";
 
-export type StockStatus = "in" | "low" | "out";
-
-/** At or below this many available units, buyers see "Only a few left". */
-const LOW_STOCK_THRESHOLD = 10;
+/** Wholesale buyers see whether we hold stock, never a count or a price. */
+export type StockStatus = "in" | "out";
 
 export interface StoreProduct {
   slug: string;
@@ -18,25 +16,22 @@ export interface StoreProduct {
   name: string;
   summary: string;
   category: Category;
-  drawing: DrawingKind;
+  kind: ProductKind;
   thicknessMm?: number;
   unit: string | null;
-  price: number;
   stock: StockStatus;
+  uses: string[];
   specs: { label: string; value: string }[];
-  image?: { src: string; width: number; height: number; alt: string };
+  image?: { src: string; alt: string };
   updatedAt: Date;
 }
 
 export interface CategorySummary extends Category {
   productCount: number;
-  fromPrice: number | null;
 }
 
 export function toStockStatus(available: number): StockStatus {
-  if (available <= 0) return "out";
-  if (available <= LOW_STOCK_THRESHOLD) return "low";
-  return "in";
+  return available > 0 ? "in" : "out";
 }
 
 const productSelect = {
@@ -44,7 +39,6 @@ const productSelect = {
   sku: true,
   name: true,
   description: true,
-  unit_price: true,
   available: true,
   updated_at: true,
 } as const;
@@ -54,7 +48,6 @@ type ProductRow = {
   sku: string;
   name: string;
   description: string | null;
-  unit_price: number;
   available: number;
   updated_at: Date;
 };
@@ -74,25 +67,22 @@ function toStoreProduct(row: ProductRow): StoreProduct {
     name: content?.displayName ?? row.name,
     summary: content?.summary ?? row.description ?? "",
     category: categoryFor(content?.category ?? FALLBACK_CATEGORY),
-    drawing: content?.drawing ?? "generic",
+    kind: content?.kind ?? "other",
     thicknessMm: content?.thicknessMm,
     unit: content?.unit ?? null,
-    price: row.unit_price,
     stock: toStockStatus(row.available),
+    uses: content?.uses ?? [],
     specs: content?.specs ?? [],
     image: content?.image,
     updatedAt: row.updated_at,
   };
 }
 
-const stockOrder: Record<StockStatus, number> = { in: 0, low: 1, out: 2 };
-
 function sortProducts(products: StoreProduct[]): StoreProduct[] {
   const categoryIndex = (product: StoreProduct) =>
     CATEGORIES.findIndex((category) => category.slug === product.category.slug);
   return [...products].sort(
     (a, b) =>
-      stockOrder[a.stock] - stockOrder[b.stock] ||
       categoryIndex(a) - categoryIndex(b) ||
       (a.thicknessMm ?? 0) - (b.thicknessMm ?? 0) ||
       a.name.localeCompare(b.name),
@@ -108,7 +98,7 @@ export async function listStoreProducts(options: { query?: string; category?: st
   const term = options.query?.trim().toLowerCase();
   if (term) {
     products = products.filter(({ row, product }) =>
-      [row.name, row.sku, row.description ?? "", product.name, product.summary, product.category.name]
+      [row.name, row.sku, row.description ?? "", product.name, product.summary, product.category.name, ...product.uses]
         .some((field) => field.toLowerCase().includes(term)),
     );
   }
@@ -132,13 +122,8 @@ export async function getStoreProduct(slug: string): Promise<StoreProduct | null
 /** Categories that have at least one active product, in catalogue order. */
 export async function listCategorySummaries(products?: StoreProduct[]): Promise<CategorySummary[]> {
   const all = products ?? (await listStoreProducts());
-  return CATEGORIES.map((category) => {
-    const inCategory = all.filter((product) => product.category.slug === category.slug);
-    const prices = inCategory.map((product) => product.price);
-    return {
-      ...category,
-      productCount: inCategory.length,
-      fromPrice: prices.length ? Math.min(...prices) : null,
-    };
-  }).filter((category) => category.productCount > 0);
+  return CATEGORIES.map((category) => ({
+    ...category,
+    productCount: all.filter((product) => product.category.slug === category.slug).length,
+  })).filter((category) => category.productCount > 0);
 }

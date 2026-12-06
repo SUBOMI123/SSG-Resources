@@ -1,211 +1,339 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
-import { buildWhatsAppLink, site } from "@/content/site";
+import { HomeHero } from "@/components/store/HomeHero";
 import { JsonLd, organizationData } from "@/components/store/JsonLd";
-import { ProductShelf } from "@/components/store/ProductShelf";
-import { fromPriceDetail, RoofSection, type RoofLayerLabel } from "@/components/store/RoofSection";
-import { WhatsAppLink } from "@/components/store/WhatsAppLink";
-import { formatNaira } from "@/lib/format";
+import { Carousel } from "@/components/store/motion/Carousel";
+import { ParallaxImage } from "@/components/store/motion/ParallaxImage";
+import { Reveal, RevealGroup, RevealItem } from "@/components/store/motion/Reveal";
+import { StatNumber } from "@/components/store/motion/StatNumber";
+import { Ticker } from "@/components/store/motion/Ticker";
+import { ProductCard } from "@/components/store/ProductCard";
+import { SectionHead } from "@/components/store/SectionHead";
+import { AUDIENCES, EXPANSION, ORDER_STEPS, SOLUTIONS } from "@/content/marketing";
+import { site } from "@/content/site";
 import { listCategorySummaries, listStoreProducts } from "@/lib/storefront";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
-  title: { absolute: `${site.name}: waterproofing membranes, primer and building materials` },
+  title: { absolute: `${site.name} | Wholesale waterproofing membranes in Nigeria` },
   description: site.description,
   alternates: { canonical: "/" },
 };
 
-const QUOTE_MESSAGE = [
-  `Hello ${site.name}, I'd like a price for a waterproofing job.`,
-  "",
-  "Roof area (m², or length × width):",
-  "Exposed to the sun or covered:",
-  "Site location:",
-].join("\n");
+const APPLICATIONS = [
+  "Flat roofs",
+  "Basements",
+  "Foundations",
+  "Terraces",
+  "Balconies",
+  "Bathrooms",
+  "Podiums",
+  "Water-retaining slabs",
+];
 
 export default async function HomePage() {
   const products = await listStoreProducts();
   const categories = await listCategorySummaries(products);
-  const byLayer = (layer: RoofLayerLabel["layer"]) => categories.find((category) => category.roofLayer === layer);
+  const membranes = products.filter((product) => product.kind === "membrane");
+  const thicknesses = [...new Set(membranes.map((product) => product.thicknessMm).filter(Boolean))].sort();
 
-  const layerLabels: RoofLayerLabel[] = (["cap", "membrane", "primer"] as const).map((layer) => {
-    const category = byLayer(layer);
-    const fallbackName = { cap: "Mineral-finish roll", membrane: "Membrane", primer: "Primer" }[layer];
-    return category
-      ? {
-          layer,
-          name: category.name,
-          detail: fromPriceDetail(category.fromPrice, ""),
-          href: `/categories/${category.slug}`,
-        }
-      : { layer, name: fallbackName, detail: "Ask us on WhatsApp" };
-  });
-  layerLabels.push({ layer: "slab", name: "Your concrete slab", detail: "Clean and dry before priming" });
-
-  const membranes = byLayer("membrane");
-  const hasFacts = site.deliveryAreas.length > 0 || site.deliveryNotes.length > 0 || site.paymentMethods.length > 0;
+  const facts = [
+    thicknesses.length ? `Torch-on membranes ${thicknesses[0]}–${thicknesses.at(-1)} mm` : null,
+    categories.some((c) => c.slug === "mineral-finish-rolls") ? "Mineral cap rolls" : null,
+    categories.some((c) => c.slug === "primers") ? "Bitumen primer" : null,
+    "Sold by the pallet",
+  ].filter((fact): fact is string => Boolean(fact));
 
   return (
     <>
       <JsonLd data={organizationData()} />
 
-      <section className="s-hero" aria-labelledby="hero-title">
-        <div className="s-wrap s-hero-grid">
-          <h1 id="hero-title" className="s-h1">
-            Waterproofing and building materials, delivered to your site.
-          </h1>
-          <div className="s-hero-copy">
-            <p className="s-lead">
-              Membrane rolls, mineral-finish rolls and primer, with the price and stock shown up front. Add what
-              the job needs and send the order to our team on WhatsApp.
-            </p>
-            <div className="s-btn-row">
-              <Link
-                href={membranes ? `/categories/${membranes.slug}` : "/products"}
-                className="s-btn s-btn-lg"
-              >
-                Shop waterproofing
-              </Link>
-              <Link href="/products" className="s-btn s-btn-outline s-btn-lg">
-                See all products
-              </Link>
-            </div>
-          </div>
+      <HomeHero
+        lines={["Waterproofing", "by the pallet,", "not the roll."]}
+        accentLine={1}
+        lead="SSG Resources supplies bitumen membranes, mineral cap rolls and primer to contractors, developers and building-material stores across Nigeria. Send your quantities and we'll quote trade prices."
+        facts={facts}
+        suppliers={site.suppliers.map((supplier) => supplier.name)}
+      />
 
-          <RoofSection labels={layerLabels} />
-        </div>
-      </section>
+      <Ticker items={APPLICATIONS} />
 
-      <section className="s-section" aria-labelledby="categories-title">
+      {/* The range */}
+      <section className="s-section s-section-light" aria-labelledby="range-title">
         <div className="s-wrap">
-          <div className="s-section-head">
-            <h2 id="categories-title" className="s-h2">
-              Shop by material
-            </h2>
-          </div>
-          <ul className="s-catlist">
-            {categories.map((category) => (
-              <li key={category.slug}>
-                <Link href={`/categories/${category.slug}`} className="s-catrow">
-                  <span className="s-h3">{category.name}</span>
-                  <p className="s-muted">{category.short}</p>
-                  <span className="s-catrow-meta">
-                    {category.fromPrice !== null ? (
-                      <strong className="s-num">From {formatNaira(category.fromPrice)}</strong>
-                    ) : null}
+          <SectionHead
+            id="range-title"
+            eyebrow="The range"
+            title="Everything the roof"
+            accent="needs, in bulk."
+            text="Primer, membrane and cap roll: the full build-up from one supplier, so a job never stalls waiting on one missing layer."
+          >
+            <Link href="/products" className="s-link-arrow">
+              Full catalogue <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </SectionHead>
+
+          <RevealGroup as="ul" className="s-range">
+            {categories.map((category, index) => (
+              <RevealItem as="li" key={category.slug}>
+                <Link href={`/categories/${category.slug}`} className="s-range-item">
+                  <span className="s-range-index">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="s-range-name">{category.name}</span>
+                  <span className="s-range-short">{category.short}</span>
+                  <span className="s-range-count">
                     {category.productCount} {category.productCount === 1 ? "product" : "products"}
                   </span>
+                  <ArrowUpRight className="s-range-arrow" size={28} aria-hidden="true" />
+                  {category.image ? (
+                    <span className="s-range-peek" aria-hidden="true">
+                      <Image src={category.image.src} alt="" fill sizes="280px" className="s-cover" />
+                    </span>
+                  ) : null}
                 </Link>
-              </li>
+              </RevealItem>
             ))}
-          </ul>
+          </RevealGroup>
         </div>
       </section>
 
-      <section className="s-section" aria-labelledby="products-title">
-        <div className="s-wrap">
-          <div className="s-section-head">
-            <h2 id="products-title" className="s-h2">
-              Products and prices
-            </h2>
-            <Link href="/products" className="s-link">
-              See all products
-            </Link>
-          </div>
-          <ProductShelf products={products.slice(0, 8)} context="home" />
-        </div>
-      </section>
-
-      <section className="s-section" aria-labelledby="steps-title">
-        <div className="s-wrap">
-          <div className="s-section-head">
-            <h2 id="steps-title" className="s-h2">
-              How ordering works
-            </h2>
-          </div>
-          <ol className="s-steps">
-            <li>
-              <h3 className="s-h3">Add what you need</h3>
-              <p className="s-muted">Pick products and quantities. You see every price before you order.</p>
-            </li>
-            <li>
-              <h3 className="s-h3">Send the order</h3>
-              <p className="s-muted">
-                Give your name, phone and site address. We save the order and open WhatsApp with it written out.
-              </p>
-            </li>
-            <li>
-              <h3 className="s-h3">Confirm with our team</h3>
-              <p className="s-muted">We reply on WhatsApp to confirm payment and arrange delivery to your site.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section className="s-band" aria-labelledby="bulk-title">
-        <div className="s-wrap s-band-grid">
-          <div>
-            <h2 id="bulk-title" className="s-h2">
-              Doing a whole roof?
-            </h2>
-            <p>
-              Send us the size of the roof and where the site is, and we&apos;ll reply with a price for the whole
-              job. Have these ready:
-            </p>
-            <ul>
-              <li>Roof area in square metres, or its length and width</li>
-              <li>Whether the roof is open to the sun or covered</li>
-              <li>The site location</li>
-            </ul>
-          </div>
-          <div>
-            <WhatsAppLink className="s-btn s-btn-lg" href={buildWhatsAppLink(QUOTE_MESSAGE)}>
-              Ask for a quote on WhatsApp
-            </WhatsAppLink>
-          </div>
-        </div>
-      </section>
-
-      {hasFacts ? (
-        <section className="s-section" aria-labelledby="facts-title">
-          <div className="s-wrap">
-            <div className="s-section-head">
-              <h2 id="facts-title" className="s-h2">
-                Delivery and payment
+      {/* Featured line, spec breakdown */}
+      {membranes.length ? (
+        <section className="s-section s-section-dark s-feature" aria-labelledby="feature-title">
+          <div className="s-wrap s-feature-grid">
+            <Reveal className="s-feature-copy">
+              <p className="s-eyebrow">Most ordered</p>
+              <h2 id="feature-title" className="s-display s-display-lg">
+                Bitumen
+                <br />
+                <span className="s-signal-text">membranes</span>
               </h2>
-              <Link href="/delivery" className="s-link">
-                Delivery and payment details
-              </Link>
-            </div>
-            <dl className="s-facts">
-              {site.deliveryAreas.length ? (
+              <p className="s-feature-lead">
+                Modified-bitumen rolls torched onto primed concrete. The core of every flat roof, basement and wet
+                area we supply.
+              </p>
+
+              <dl className="s-spec-groups">
                 <div>
-                  <dt>Where we deliver</dt>
-                  <dd>{site.deliveryAreas.join(", ")}</dd>
+                  <dt>Used for</dt>
+                  <dd>
+                    <ul className="s-chips">
+                      {["Roofs", "Basements", "Foundations", "Wet areas", "Terraces"].map((use) => (
+                        <li key={use}>{use}</li>
+                      ))}
+                    </ul>
+                  </dd>
                 </div>
-              ) : null}
-              {site.deliveryNotes.length ? (
                 <div>
-                  <dt>Delivery</dt>
-                  {site.deliveryNotes.map((note) => (
-                    <dd key={note}>{note}</dd>
-                  ))}
+                  <dt>Thicknesses in stock</dt>
+                  <dd>
+                    <ul className="s-chips">
+                      {thicknesses.map((mm) => (
+                        <li key={mm}>{mm} mm</li>
+                      ))}
+                    </ul>
+                  </dd>
                 </div>
-              ) : null}
-              {site.paymentMethods.length ? (
                 <div>
-                  <dt>Ways to pay</dt>
-                  {site.paymentMethods.map((method) => (
-                    <dd key={method}>{method}</dd>
-                  ))}
+                  <dt>Supplied as</dt>
+                  <dd>
+                    <ul className="s-chips">
+                      <li>Rolls</li>
+                      <li>Full pallets</li>
+                      <li>Mixed loads</li>
+                    </ul>
+                  </dd>
                 </div>
+              </dl>
+
+              <div className="s-btn-row">
+                <Link href="/categories/waterproofing-membranes" className="s-btn s-btn-signal">
+                  See the membranes <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link href="/quote" className="s-btn s-btn-ghost">
+                  Price a load <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal className="s-feature-media" delay={0.15}>
+              <Image
+                src="/images/products/membrane-rolls-pair.webp"
+                alt="Two bitumen membrane rolls"
+                width={1100}
+                height={825}
+                sizes="(max-width: 900px) 90vw, 600px"
+              />
+              {thicknesses.length ? (
+                <span className="s-feature-tag">
+                  {thicknesses[0]}–{thicknesses.at(-1)} mm
+                </span>
               ) : null}
-            </dl>
+            </Reveal>
           </div>
         </section>
       ) : null}
+
+      {/* Products */}
+      {products.length ? (
+        <section className="s-section s-section-light" aria-labelledby="products-title">
+          <div className="s-wrap">
+            <SectionHead
+              id="products-title"
+              eyebrow="Catalogue"
+              title="Stocked and"
+              accent="ready to load."
+              text="Specs and use for every product. Prices are quoted for the volume you order."
+            />
+            <Reveal>
+              <Carousel label="Products">
+                {products.map((product, index) => (
+                  <ProductCard key={product.slug} product={product} priority={index < 2} />
+                ))}
+              </Carousel>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Proof figures, only when the business has filled them in */}
+      {site.stats.length ? (
+        <section className="s-section s-section-dark s-stats" aria-label="SSG in numbers">
+          <div className="s-wrap">
+            <ul className="s-stats-row">
+              {site.stats.map((stat) => (
+                <li key={stat.label}>
+                  <StatNumber value={stat.value} suffix={stat.suffix} />
+                  <span>{stat.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Solutions */}
+      <section className="s-section s-section-dark" aria-labelledby="solutions-title">
+        <div className="s-wrap">
+          <SectionHead
+            id="solutions-title"
+            eyebrow="Systems, not single rolls"
+            title="Built for"
+            accent="Nigerian weather."
+            text="Heavy rain, standing water and hard sun. Each build-up lists exactly what to order, layer by layer."
+          >
+            <Link href="/solutions" className="s-link-arrow s-link-arrow-light">
+              All solutions <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </SectionHead>
+          <Reveal>
+            <Carousel label="Solutions" autoplay className="s-carousel-wide">
+              {SOLUTIONS.map((solution, index) => (
+                <Link key={solution.slug} href={`/solutions#${solution.slug}`} className="s-scard">
+                  <div className="s-scard-media">
+                    <Image src={solution.image.src} alt={solution.image.alt} fill sizes="(max-width: 700px) 85vw, 520px" className="s-cover" />
+                  </div>
+                  <div className="s-scard-body">
+                    <span className="s-scard-index">{String(index + 1).padStart(2, "0")}</span>
+                    <h3>{solution.name}</h3>
+                    <p>{solution.text}</p>
+                    <span className="s-pcard-more">
+                      View build-up <ArrowUpRight size={18} aria-hidden="true" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </Carousel>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Who we supply */}
+      <section className="s-section s-section-light" aria-labelledby="who-title">
+        <div className="s-wrap s-split">
+          <Reveal className="s-split-media">
+            <ParallaxImage src="/images/site/blockwork.jpg" alt="Builder working on a blockwork wall" sizes="(max-width: 900px) 100vw, 50vw" />
+          </Reveal>
+          <div>
+            <Reveal>
+              <p className="s-eyebrow">Who we supply</p>
+              <h2 id="who-title" className="s-display s-display-lg">
+                Trade only.
+                <br />
+                <span className="s-signal-text-dark">Volume pricing.</span>
+              </h2>
+            </Reveal>
+            <RevealGroup as="ul" className="s-audiences">
+              {AUDIENCES.map((audience, index) => (
+                <RevealItem as="li" key={audience.name}>
+                  <span className="s-audience-index">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{audience.name}</h3>
+                    <p>{audience.text}</p>
+                  </div>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+            <Reveal>
+              <Link href="/trade" className="s-btn s-btn-dark">
+                Open a trade account <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* How ordering works */}
+      <section className="s-section s-steps-band" aria-labelledby="steps-title">
+        <ParallaxImage src="/images/site/truck-loading.jpg" alt="" className="s-band-bg" strength={18} />
+        <div className="s-band-shade" aria-hidden="true" />
+        <div className="s-wrap s-band-content">
+          <SectionHead
+            id="steps-title"
+            eyebrow="How trade orders work"
+            title="Quantities in,"
+            accent="truck out."
+          />
+          <RevealGroup as="ol" className="s-steps">
+            {ORDER_STEPS.map((step, index) => (
+              <RevealItem as="li" key={step.title}>
+                <span className="s-step-num">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+          {site.minimumOrder ? <p className="s-steps-note">Minimum order: {site.minimumOrder}</p> : null}
+        </div>
+      </section>
+
+      {/* Expansion */}
+      <section className="s-section s-section-light" aria-labelledby="next-title">
+        <div className="s-wrap">
+          <SectionHead
+            id="next-title"
+            eyebrow="Growing the range"
+            title="What should we"
+            accent="stock next?"
+            text="We're adding lines our buyers ask for most. Tell us what you'd order and in what volume, and we'll come back to you first when it lands."
+          />
+          <RevealGroup as="ul" className="s-next-grid">
+            {EXPANSION.map((line) => (
+              <RevealItem as="li" key={line.slug}>
+                <Link href={`/quote?interest=${line.slug}`} className="s-next-card">
+                  <span className="s-next-tag">Coming soon</span>
+                  <h3>{line.name}</h3>
+                  <p>{line.text}</p>
+                  <span className="s-pcard-more">
+                    Register interest <ArrowUpRight size={18} aria-hidden="true" />
+                  </span>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
     </>
   );
 }

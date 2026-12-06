@@ -27,12 +27,21 @@ export interface SiteFacts {
   deliveryNotes: string[];
   /** Instagram, Facebook etc. profile URLs. */
   socialProfiles: string[];
+  /**
+   * Manufacturers whose products SSG stocks. Only list brands you buy from today.
+   * "authorised" claims a formal distributor agreement: set it only if you hold one.
+   */
+  suppliers: { name: string; origin: string; authorised: boolean }[];
+  /** The smallest order you take, as buyers read it, e.g. "One pallet (20 rolls)". */
+  minimumOrder: string | null;
+  /** Proof figures, e.g. { value: 12, suffix: "+", label: "Years supplying" }. Real numbers only. */
+  stats: { value: number; suffix?: string; label: string }[];
 }
 
 export const site: SiteFacts = {
   name: "SSG Resources",
   description:
-    "Waterproofing membranes, mineral-finish rolls, primer and other construction materials. See prices and stock, then order on WhatsApp for delivery to site.",
+    "Wholesale supplier of bitumen waterproofing membranes, mineral-finish roofing rolls and primers in Nigeria. Trade quotes for contractors, developers and building-material stores.",
   streetAddress: null,
   city: null,
   state: null,
@@ -43,6 +52,14 @@ export const site: SiteFacts = {
   paymentMethods: [],
   deliveryNotes: [],
   socialProfiles: [],
+  // To confirm: the second supplier was given as "Bitunin". The likely match is BituNil
+  // (Nile Waterproofing Materials, Alexandria, Egypt). Correct the name if it's another brand.
+  suppliers: [
+    { name: "Insutech", origin: "Egypt", authorised: false },
+    { name: "BituNil", origin: "Egypt", authorised: false },
+  ],
+  minimumOrder: null,
+  stats: [],
 };
 
 /**

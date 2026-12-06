@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
   images: {
     domains: ['localhost'],
   },
+  // Online ordering was replaced by trade quotes. Old links land on the quote form.
+  async redirects() {
+    return [
+      { source: '/cart', destination: '/quote', permanent: true },
+      { source: '/checkout/:path*', destination: '/quote', permanent: true },
+      { source: '/orders/:path*', destination: '/contact', permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

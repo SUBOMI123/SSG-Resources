@@ -18,7 +18,7 @@ export function absoluteUrl(path: string): string {
 export function organizationData(): Record<string, unknown> {
   const base: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": hasAddress() ? "HardwareStore" : "Organization",
+    "@type": hasAddress() ? "WholesaleStore" : "Organization",
     "@id": absoluteUrl("/#organization"),
     name: site.name,
     url: absoluteUrl("/"),
@@ -33,7 +33,6 @@ export function organizationData(): Record<string, unknown> {
       addressRegion: site.state ?? undefined,
       addressCountry: "NG",
     };
-    base.priceRange = "₦";
   }
   if (site.phone) base.telephone = site.phone;
   if (site.email) base.email = site.email;
@@ -57,16 +56,7 @@ export function productData(product: StoreProduct): Record<string, unknown> {
     category: product.category.name,
     url,
     image: product.image ? absoluteUrl(product.image.src) : absoluteUrl(`/og/products/${product.slug}`),
-    offers: {
-      "@type": "Offer",
-      url,
-      priceCurrency: "NGN",
-      price: product.price,
-      availability:
-        product.stock === "out" ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
-      itemCondition: "https://schema.org/NewCondition",
-      seller: { "@id": absoluteUrl("/#organization") },
-    },
+    // Wholesale prices are quoted, not published, so there is no Offer price here.
     ...(product.specs.length
       ? {
           additionalProperty: product.specs.map((spec) => ({

@@ -1,17 +1,15 @@
 /**
- * Storefront content for products: categories, buyer-facing names, specs and drawings.
+ * Storefront content for products: categories, buyer-facing names, specs and photos.
  *
- * Prices, stock and whether a product is on sale come from the database (admin).
- * This file adds what the database doesn't hold yet. Products in the database that
- * aren't listed here still show, under "More materials", with their database name.
+ * SSG sells wholesale, so the site shows no prices: buyers request a quote.
+ * Whether a product is listed comes from the database (admin). This file adds what
+ * the database doesn't hold. Products in the database that aren't listed here still
+ * show, under "More materials", with their database name.
  *
  * Only write specs you can stand behind. An empty spec list is better than a wrong one.
  */
 
-export type DrawingKind = "membrane" | "mineral" | "tin" | "generic";
-
-/** Which layer of the roof section drawing a category supplies. */
-export type RoofLayer = "cap" | "membrane" | "primer";
+export type ProductKind = "membrane" | "mineral" | "primer" | "other";
 
 export interface Category {
   slug: string;
@@ -20,111 +18,148 @@ export interface Category {
   short: string;
   /** A short paragraph for the category page and its meta description. */
   intro: string;
-  roofLayer?: RoofLayer;
+  image?: { src: string; alt: string };
 }
 
 export interface ProductContent {
   /** The name buyers see. Falls back to the database name. */
   displayName: string;
   category: string;
-  drawing: DrawingKind;
-  /** Shown on the drawing's wrapper band, e.g. "3 mm". */
+  kind: ProductKind;
   thicknessMm?: number;
-  /** Unit the price is for, e.g. "roll". Leave out if unsure; the site then says "each". */
+  /** The unit buyers order in, e.g. "roll". Leave out if unsure. */
   unit?: string;
   /** One sentence, plain: what it is. */
   summary: string;
+  /** Where it goes. Shown as tags. */
+  uses: string[];
   specs: { label: string; value: string }[];
-  /** A real photo in /public/products, 4:3, at least 1200px wide. Replaces the drawing. */
-  image?: { src: string; width: number; height: number; alt: string };
+  /** A real photo in /public/images. Leave out rather than use a wrong one. */
+  image?: { src: string; alt: string };
 }
+
+const MEMBRANE_ROLL = {
+  src: "/images/products/membrane-roll.webp",
+  alt: "Bitumen waterproofing membrane rolls",
+};
 
 export const CATEGORIES: Category[] = [
   {
     slug: "waterproofing-membranes",
     name: "Waterproofing membranes",
-    short: "Rolls laid over primer to keep water out of roofs, balconies and basements.",
+    short: "Torch-on bitumen rolls for roofs, basements, balconies and wet areas.",
     intro:
-      "Membrane rolls in 2, 3 and 4 mm. Thicker rolls take more foot traffic and last longer on exposed roofs. Lay them over primed concrete, overlapping each joint.",
-    roofLayer: "membrane",
+      "Modified-bitumen membrane rolls in 2, 3 and 4 mm, supplied by the pallet. Thicker rolls take more foot traffic and last longer on exposed roofs. They are torched onto primed concrete with overlapped joints.",
+    image: MEMBRANE_ROLL,
   },
   {
     slug: "mineral-finish-rolls",
     name: "Mineral-finish rolls",
-    short: "The top layer on an exposed roof. The granules take the sun.",
+    short: "The finished top layer on exposed roofs. The granules take the sun.",
     intro:
-      "Rolls with a mineral granule surface, used as the final layer on roofs left open to the weather. The granules shield the bitumen underneath from sunlight.",
-    roofLayer: "cap",
+      "Cap rolls with a mineral granule surface, laid as the final layer on roofs left open to the weather. The granules shield the bitumen underneath from sunlight, so no screed or tiles are needed on top.",
+    image: { src: "/images/solutions/exposed-roof.webp", alt: "Flat roof finished with green mineral-surfaced membrane" },
   },
   {
     slug: "primers",
     name: "Primers",
-    short: "Brushed onto clean concrete first so the membrane bonds.",
+    short: "Bitumen primer brushed onto clean concrete so the membrane bonds.",
     intro:
-      "Primer goes on clean, dry concrete before any roll is laid. It seals the dust and gives the membrane something to grip.",
-    roofLayer: "primer",
+      "Primer goes on clean, dry concrete before any roll is laid. It seals the dust and gives the membrane something to grip. Order it with your membranes so the crew isn't waiting on site.",
   },
   {
     slug: "more-materials",
     name: "More materials",
-    short: "Other building materials in stock.",
-    intro: "Other construction materials we have in stock. Ask on WhatsApp if you need something you don't see.",
+    short: "Other building materials we supply.",
+    intro: "Other construction materials we supply in trade quantities. Ask if you need something you don't see.",
   },
 ];
 
 export const FALLBACK_CATEGORY = "more-materials";
 
-/** Keyed by product SKU in the database. */
+/**
+ * Keyed by product SKU in the database.
+ *
+ * To confirm with the business: what "P" and "F" stand for in the SKUs. In bitumen
+ * membranes they usually mean the carrier, polyester (P) and fibreglass (F). Until
+ * confirmed, the names use the letters only and make no claim about the carrier.
+ */
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
   "2MM_P": {
-    displayName: "Waterproofing membrane P, 2 mm",
+    displayName: "Bitumen membrane P · 2 mm",
     category: "waterproofing-membranes",
-    drawing: "membrane",
+    kind: "membrane",
     thicknessMm: 2,
     unit: "roll",
-    summary: "A 2 mm membrane roll for light-duty waterproofing and as a base layer under a cap roll.",
-    specs: [{ label: "Thickness", value: "2 mm" }],
+    summary: "A 2 mm torch-on membrane for light-duty waterproofing and as the base layer under a cap roll.",
+    uses: ["Base layer", "Wet areas", "Under screed"],
+    specs: [
+      { label: "Thickness", value: "2 mm" },
+      { label: "Application", value: "Torch-on" },
+    ],
+    image: MEMBRANE_ROLL,
   },
   "3MM_P": {
-    displayName: "Waterproofing membrane P, 3 mm",
+    displayName: "Bitumen membrane P · 3 mm",
     category: "waterproofing-membranes",
-    drawing: "membrane",
+    kind: "membrane",
     thicknessMm: 3,
     unit: "roll",
-    summary: "A 3 mm membrane roll, the everyday choice for flat roofs and balconies.",
-    specs: [{ label: "Thickness", value: "3 mm" }],
+    summary: "A 3 mm torch-on membrane: the everyday specification for flat roofs, terraces and balconies.",
+    uses: ["Flat roofs", "Terraces", "Balconies"],
+    specs: [
+      { label: "Thickness", value: "3 mm" },
+      { label: "Application", value: "Torch-on" },
+    ],
+    image: MEMBRANE_ROLL,
   },
   "4MM_P": {
-    displayName: "Waterproofing membrane P, 4 mm",
+    displayName: "Bitumen membrane P · 4 mm",
     category: "waterproofing-membranes",
-    drawing: "membrane",
+    kind: "membrane",
     thicknessMm: 4,
     unit: "roll",
-    summary: "A 4 mm membrane roll for roofs that get foot traffic and for basements.",
-    specs: [{ label: "Thickness", value: "4 mm" }],
+    summary: "A 4 mm torch-on membrane for roofs that take foot traffic, podiums and below-ground work.",
+    uses: ["Basements", "Foundations", "Podiums", "Trafficked roofs"],
+    specs: [
+      { label: "Thickness", value: "4 mm" },
+      { label: "Application", value: "Torch-on" },
+    ],
+    image: MEMBRANE_ROLL,
   },
   "2MM_F": {
-    displayName: "Waterproofing membrane F, 2 mm",
+    displayName: "Bitumen membrane F · 2 mm",
     category: "waterproofing-membranes",
-    drawing: "membrane",
+    kind: "membrane",
     thicknessMm: 2,
     unit: "roll",
-    summary: "A 2 mm film-faced membrane roll.",
-    specs: [{ label: "Thickness", value: "2 mm" }],
+    summary: "A 2 mm torch-on membrane, the economical grade for protected roofs and wet areas.",
+    uses: ["Wet areas", "Under tiles", "Protected roofs"],
+    specs: [
+      { label: "Thickness", value: "2 mm" },
+      { label: "Application", value: "Torch-on" },
+    ],
+    image: MEMBRANE_ROLL,
   },
   "3M_MINERAL": {
-    displayName: "Mineral-finish roll",
+    displayName: "Mineral-finish cap roll",
     category: "mineral-finish-rolls",
-    drawing: "mineral",
+    kind: "mineral",
     unit: "roll",
-    summary: "A cap roll with a granule surface, laid last on roofs open to the sun.",
-    specs: [],
+    summary: "A cap roll with a granule surface, laid last on roofs left open to the sun.",
+    uses: ["Exposed roofs", "Final layer"],
+    specs: [
+      { label: "Surface", value: "Mineral granules" },
+      { label: "Application", value: "Torch-on" },
+    ],
+    image: { src: "/images/solutions/exposed-roof.webp", alt: "Flat roof finished with green mineral-surfaced membrane" },
   },
   PRIMER: {
-    displayName: "Waterproofing primer",
+    displayName: "Bitumen primer",
     category: "primers",
-    drawing: "tin",
-    summary: "Primer for concrete, brushed on before the membrane goes down.",
+    kind: "primer",
+    summary: "Primer for concrete, brushed on before the membrane goes down so it bonds.",
+    uses: ["Before every membrane"],
     specs: [],
   },
 };
@@ -133,7 +168,7 @@ export function getCategory(slug: string): Category | undefined {
   return CATEGORIES.find((category) => category.slug === slug);
 }
 
-/** The buyer-facing name for a product SKU, for orders that stored the database name. */
+/** The buyer-facing name for a product SKU, for records that stored the database name. */
 export function displayNameForSku(sku: string, fallback: string): string {
   return PRODUCT_CONTENT[sku]?.displayName ?? fallback;
 }

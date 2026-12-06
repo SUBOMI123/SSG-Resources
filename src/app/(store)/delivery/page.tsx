@@ -1,81 +1,85 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Breadcrumbs } from "@/components/store/Breadcrumbs";
-import { WhatsAppLink } from "@/components/store/WhatsAppLink";
-import { buildWhatsAppLink, site } from "@/content/site";
+import { Reveal } from "@/components/store/motion/Reveal";
+import { PageHero } from "@/components/store/PageHero";
+import { ORDER_STEPS } from "@/content/marketing";
+import { site } from "@/content/site";
 
-// Reads the WhatsApp number from the environment at request time.
+// Site facts can come from the environment at request time.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Delivery and payment",
-  description: `How ordering, payment and site delivery work at ${site.name}. Prices are shown online; payment and delivery are confirmed with our team on WhatsApp.`,
+  description: `How trade orders, payment and delivery to site work at ${site.name}, wholesale supplier of waterproofing materials.`,
   alternates: { canonical: "/delivery" },
 };
 
 export default function DeliveryPage() {
   return (
-    <div className="s-wrap">
-      <header className="s-page-head">
-        <Breadcrumbs
-          items={[
-            { name: "Home", path: "/" },
-            { name: "Delivery and payment", path: "/delivery" },
-          ]}
-        />
-        <h1 className="s-h1">Delivery and payment</h1>
-      </header>
+    <>
+      <PageHero
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Delivery and payment", path: "/delivery" },
+        ]}
+        eyebrow="Logistics"
+        title="Delivery"
+        accent="and payment."
+        lead="Every order is quoted, so the delivery cost and date are agreed before you pay."
+        image={{ src: "/images/site/truck-loading.jpg", alt: "" }}
+      />
 
-      <div className="s-prose">
-        <h2 className="s-h3">How an order works</h2>
-        <p>
-          Add products to your order and give us your phone number and site address. We save the order, hold the stock
-          and open WhatsApp with the order written out. Send that message and our team replies to confirm payment and
-          delivery.
-        </p>
-
-        <h2 className="s-h3">Delivery</h2>
-        {site.deliveryAreas.length ? <p>We deliver to {site.deliveryAreas.join(", ")}.</p> : null}
-        {site.deliveryNotes.length ? (
-          <ul>
-            {site.deliveryNotes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        ) : null}
-        <p>
-          The delivery cost depends on where the site is and how much you order. We confirm it with you on WhatsApp
-          before you pay.
-        </p>
-
-        <h2 className="s-h3">Payment</h2>
-        {site.paymentMethods.length ? (
-          <>
-            <p>You can pay by:</p>
-            <ul>
-              {site.paymentMethods.map((method) => (
-                <li key={method}>{method}</li>
+      <section className="s-section s-section-light">
+        <div className="s-wrap s-prose-grid">
+          <Reveal className="s-prose">
+            <h2 className="s-h3">How an order works</h2>
+            <ol className="s-numbered">
+              {ORDER_STEPS.map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}.</strong> {step.text}
+                </li>
               ))}
-            </ul>
-          </>
-        ) : (
-          <p>Our team sends payment details on WhatsApp once your order is confirmed.</p>
-        )}
+            </ol>
 
-        <h2 className="s-h3">Large orders</h2>
-        <p>
-          For a whole roof or a big site, send the measurements on WhatsApp and we&apos;ll reply with a price for the lot.
-        </p>
-        <div className="s-btn-row s-stack-top">
-          <WhatsAppLink href={buildWhatsAppLink(`Hello ${site.name}, I have a question about delivery.`)}>
-            Ask about delivery on WhatsApp
-          </WhatsAppLink>
-          <Link href="/products" className="s-btn s-btn-outline">
-            Browse products
-          </Link>
+            <h2 className="s-h3">Delivery</h2>
+            {site.deliveryAreas.length ? <p>We deliver to {site.deliveryAreas.join(", ")}.</p> : null}
+            {site.deliveryNotes.length ? (
+              <ul>
+                {site.deliveryNotes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            ) : null}
+            <p>The delivery cost depends on the load and where the site is. It&apos;s included in your quote.</p>
+
+            <h2 className="s-h3">Payment</h2>
+            {site.paymentMethods.length ? (
+              <ul>
+                {site.paymentMethods.map((method) => (
+                  <li key={method}>{method}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>Payment details come with your quote. Orders are loaded once payment is confirmed.</p>
+            )}
+
+            {site.minimumOrder ? (
+              <>
+                <h2 className="s-h3">Minimum order</h2>
+                <p>{site.minimumOrder}</p>
+              </>
+            ) : null}
+
+            <div className="s-btn-row">
+              <Link href="/quote" className="s-btn s-btn-dark">
+                Request a quote <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

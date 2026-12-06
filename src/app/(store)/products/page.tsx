@@ -1,10 +1,11 @@
+import { ArrowRight, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Breadcrumbs } from "@/components/store/Breadcrumbs";
-import { ProductShelf } from "@/components/store/ProductShelf";
-import { WhatsAppLink } from "@/components/store/WhatsAppLink";
-import { buildWhatsAppLink, site } from "@/content/site";
+import { PageHero } from "@/components/store/PageHero";
+import { RevealGroup, RevealItem } from "@/components/store/motion/Reveal";
+import { ProductCard } from "@/components/store/ProductCard";
+import { site } from "@/content/site";
 import { listCategorySummaries, listStoreProducts } from "@/lib/storefront";
 
 export const dynamic = "force-dynamic";
@@ -15,17 +16,16 @@ type ProductsPageProps = {
 
 export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
   const { q } = await searchParams;
-  const query = q?.trim();
-  if (query) {
+  if (q?.trim()) {
     return {
-      title: `Search results for ${query}`,
+      title: `Search results for ${q.trim()}`,
       robots: { index: false, follow: true },
       alternates: { canonical: "/products" },
     };
   }
   return {
-    title: "All products and prices",
-    description: `Every product ${site.name} has for sale, with today's price and whether it's in stock. Order online and confirm on WhatsApp.`,
+    title: "Wholesale waterproofing catalogue",
+    description: `Bitumen membranes, mineral cap rolls and primer supplied wholesale by ${site.name}. Specs for every product and trade quotes by volume.`,
     alternates: { canonical: "/products" },
   };
 }
@@ -34,97 +34,100 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const { q } = await searchParams;
   const query = q?.trim() ?? "";
   const products = await listStoreProducts({ query });
-
-  if (query) {
-    return (
-      <div className="s-wrap">
-        <header className="s-page-head">
-          <Breadcrumbs
-            items={[
-              { name: "Home", path: "/" },
-              { name: "Products", path: "/products" },
-              { name: "Search", path: `/products?q=${encodeURIComponent(query)}` },
-            ]}
-          />
-          <h1 className="s-h1">
-            Results for “{query}”
-          </h1>
-          <p className="s-lead">
-            {products.length === 0
-              ? "Nothing matched."
-              : `${products.length} ${products.length === 1 ? "product" : "products"} found.`}
-          </p>
-        </header>
-
-        {products.length === 0 ? (
-          <div className="s-empty">
-            <h2 className="s-h3">Try a shorter search, or ask us</h2>
-            <p>
-              Search by material or thickness, like “membrane” or “4 mm”. If you need something we don&apos;t list,
-              ask on WhatsApp and we&apos;ll tell you if we can get it.
-            </p>
-            <div className="s-btn-row">
-              <Link href="/products" className="s-btn">
-                See all products
-              </Link>
-              <WhatsAppLink
-                className="s-btn s-btn-outline"
-                href={buildWhatsAppLink(`Hello ${site.name}, do you have ${query}?`)}
-              >
-                Ask on WhatsApp
-              </WhatsAppLink>
-            </div>
-          </div>
-        ) : (
-          <div className="s-pad-bottom">
-            <ProductShelf products={products} context="search" headingLevel={2} />
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  const categories = await listCategorySummaries(products);
+  const categories = await listCategorySummaries(query ? await listStoreProducts() : products);
 
   return (
-    <div className="s-wrap">
-      <header className="s-page-head">
-        <Breadcrumbs
-          items={[
-            { name: "Home", path: "/" },
-            { name: "Products", path: "/products" },
-          ]}
-        />
-        <h1 className="s-h1">
-          All products and prices
-        </h1>
-        <p className="s-lead">
-          Prices are per unit in Naira. Add what you need and send the order to our team on WhatsApp.
-        </p>
-      </header>
+    <>
+      <PageHero
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+        ]}
+        eyebrow="Catalogue"
+        title={query ? `Results for “${query}”` : "The trade"}
+        accent={query ? undefined : "catalogue."}
+        lead={
+          query
+            ? `${products.length} ${products.length === 1 ? "product" : "products"} found.`
+            : "Everything we supply, with specs and where it goes. Prices are quoted by volume, so add what you need to a quote request."
+        }
+        image={{ src: "/images/site/warehouse-pallets.jpg", alt: "" }}
+      >
+        <form action="/products" className="s-search" role="search">
+          <Search size={20} aria-hidden="true" />
+          <label className="s-sr" htmlFor="catalogue-search">
+            Search products
+          </label>
+          <input id="catalogue-search" name="q" defaultValue={query} placeholder="Search: membrane, 4 mm, primer…" />
+          <button type="submit" className="s-btn s-btn-signal">
+            Search
+          </button>
+        </form>
+      </PageHero>
 
-      {categories.map((category) => (
-        <section key={category.slug} className="s-section" aria-labelledby={`cat-${category.slug}`}>
-          <div className="s-section-head">
-            <div>
-              <h2 id={`cat-${category.slug}`} className="s-h2">
-                {category.name}
-              </h2>
-              <p className="s-muted s-section-sub">
-                {category.short}
+      <section className="s-section s-section-light">
+        <div className="s-wrap">
+          {!query ? (
+            <nav className="s-tabs" aria-label="Product ranges">
+              {categories.map((category) => (
+                <a key={category.slug} href={`#cat-${category.slug}`}>
+                  {category.name}
+                  <span>{category.productCount}</span>
+                </a>
+              ))}
+            </nav>
+          ) : null}
+
+          {query && products.length === 0 ? (
+            <div className="s-empty">
+              <h2 className="s-h3">Nothing matched “{query}”</h2>
+              <p>
+                Search by material or thickness, like “membrane” or “4 mm”. If you need something we don&apos;t list,
+                ask in a quote request and we&apos;ll tell you if we can supply it.
               </p>
+              <div className="s-btn-row">
+                <Link href="/products" className="s-btn s-btn-dark">
+                  See all products
+                </Link>
+                <Link href="/quote" className="s-btn s-btn-outline">
+                  Ask in a quote request <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-            <Link href={`/categories/${category.slug}`} className="s-link">
-              About {category.name.toLowerCase()}
-            </Link>
-          </div>
-          <ProductShelf
-            products={products.filter((product) => product.category.slug === category.slug)}
-            context={`all-${category.slug}`}
-            showCategory={false}
-          />
-        </section>
-      ))}
-    </div>
+          ) : query ? (
+            <RevealGroup as="ul" className="s-pgrid">
+              {products.map((product) => (
+                <RevealItem as="li" key={product.slug}>
+                  <ProductCard product={product} />
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          ) : (
+            categories.map((category) => (
+              <section key={category.slug} id={`cat-${category.slug}`} className="s-cat-block" aria-labelledby={`h-${category.slug}`}>
+                <header className="s-cat-head">
+                  <h2 id={`h-${category.slug}`} className="s-display s-display-md">
+                    {category.name}
+                  </h2>
+                  <p>{category.short}</p>
+                  <Link href={`/categories/${category.slug}`} className="s-link-arrow">
+                    About this range <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                </header>
+                <RevealGroup as="ul" className="s-pgrid">
+                  {products
+                    .filter((product) => product.category.slug === category.slug)
+                    .map((product) => (
+                      <RevealItem as="li" key={product.slug}>
+                        <ProductCard product={product} />
+                      </RevealItem>
+                    ))}
+                </RevealGroup>
+              </section>
+            ))
+          )}
+        </div>
+      </section>
+    </>
   );
 }

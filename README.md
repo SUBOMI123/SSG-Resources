@@ -70,13 +70,16 @@ A complete inventory tracking, order management, and invoicing system built with
 
 ### Storefront
 
-The public site lives in `src/app/(store)` with its own stylesheet (`store.css`); admin keeps `globals.css`.
+The public site lives in `src/app/(store)` with its own stylesheet (`store.css`); admin keeps `globals.css`. It is a wholesale catalogue: no prices, no cart. Buyers send a trade quote request, which opens WhatsApp (or email) with the request written out.
 
 - Design rules, tokens and copy guidance: `.claude/skills/ssg-ui` (with `.claude/skills/frontend-design`)
-- Business facts (address, delivery areas, payment methods, hours): `src/content/site.ts`. Empty fields are hidden, so only fill in what's true.
-- Categories, buyer-facing product names, specs and photos: `src/content/catalog.ts`, keyed by SKU. Prices and stock come from admin.
-- SEO: per-page metadata, `src/app/sitemap.ts`, `src/app/robots.ts`, JSON-LD on product and category pages, preview images at `/og/products/[slug]`.
-- Set `NEXT_PUBLIC_SITE_URL` in production so canonical links and the sitemap use the real domain.
+- Business facts (address, delivery areas, payment methods, suppliers, minimum order, proof figures): `src/content/site.ts`. Empty fields are hidden, so only fill in what's true.
+- Categories, buyer-facing product names, uses, specs and photos: `src/content/catalog.ts`, keyed by SKU. Which products show, and in-stock status, come from admin.
+- Solutions, buyer types, order steps and the "stock next" lines: `src/content/marketing.ts`.
+- Images: `public/images/`, with sources and licence status in `public/images/README.md`.
+- Motion and UI libraries: Motion, Lenis, Embla Carousel, react-fast-marquee, NumberFlow, Lucide icons.
+- SEO: per-page metadata, `src/app/sitemap.ts`, `src/app/robots.ts`, JSON-LD, preview images at `/og/products/[slug]`.
+- Set `NEXT_PUBLIC_SITE_URL` in production so canonical links and the sitemap use the real domain, and `BUSINESS_WHATSAPP_NUMBER` so quote requests can be sent.
 
 ### Admin Workflows
 

@@ -27,12 +27,9 @@ export async function ogFonts() {
 
 /** Palette for social images (CSS variables don't exist there). Mirrors store.css tokens. */
 export const OG = {
-  concrete: "#E2E1DC",
-  slab: "#F6F6F3",
-  bitumen: "#201E1B",
-  steel: "#55565A",
-  ring: "#4A4640",
-  granule: "#6F7A64",
-  primer: "#5A3B22",
-  line: "#C4C2BA",
+  ink: "#0F0E0C",
+  inkSoft: "#1C1A17",
+  paper: "#F3F0E9",
+  muted: "#A39D90",
+  signal: "#FFC21A",
 };

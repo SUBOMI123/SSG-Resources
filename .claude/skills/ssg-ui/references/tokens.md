@@ -1,58 +1,59 @@
 # Tokens
 
-Plain CSS custom properties in `src/app/(store)/store.css`, declared once on `.store`. Components use the variables; a hex literal anywhere else is a bug.
+Plain CSS custom properties in `src/app/(store)/store.css`, declared once on `.store`. Components use the variables; a hex literal anywhere else is a bug (the OG image palette in `src/lib/og/fonts.ts` mirrors them because CSS variables don't exist there).
 
-## Colour: site section
+## Colour: trade yard
 
 | Token | Value | Role |
 |---|---|---|
-| `--concrete` | `#E2E1DC` | Page ground |
-| `--slab` | `#F6F6F3` | Raised surfaces: product panels, forms, header |
-| `--bitumen` | `#201E1B` | Text, the dark band, the drawing's membrane layers |
-| `--steel` | `#55565A` | Secondary text (5.6:1 on concrete, 6.8:1 on slab) |
-| `--line` / `--line-strong` | `#C4C2BA` / `#8E8C85` | Hairlines / input borders (3.1:1 on slab, meets the 3:1 for controls) and drawing dimension lines |
-| `--chalk` / `--chalk-press` | `#1F4FC4` / `#173D99` | Buttons, links, focus. White text on chalk is 7.1:1 |
-| `--granule` | `#2F6331` | In stock (6.6:1 on slab) |
-| `--low` | `#8A4B00` | Only a few left |
-| `--alert` | `#A3221B` | Form errors only |
-| `--on-dark` / `--on-dark-2` | `#F6F6F3` / `#B9B7B0` | Text on the bitumen band |
-
-Why these: the old site was cream, serif and terracotta, which is the most common generated look. Construction sites default to hi-vis yellow and black, which every competitor's flyer already uses. This palette comes from the materials themselves: concrete slab, bitumen membrane, the mineral granules on a cap sheet, the blue of a builder's chalk line.
+| `--ink` / `--ink-2` / `--ink-3` | `#0F0E0C` / `#171512` / `#221F1B` | Dark bands, header, footer, cards on dark |
+| `--ink-line` / `--ink-line-strong` | paper at 14% / 32% | Hairlines and control borders on dark |
+| `--ink-muted` | `#A39D90` | Secondary text on dark (7:1 on ink) |
+| `--paper` / `--paper-2` | `#F3F0E9` / `#E8E3D8` | Light bands, form inputs |
+| `--paper-line` / `--paper-line-strong` | ink at 14% / 40% | Hairlines and control borders on paper |
+| `--paper-muted` | `#5C564B` | Secondary text on paper (6.4:1) |
+| `--signal` / `--signal-press` | `#FFC21A` / `#E6A800` | Primary buttons, accents on dark, top bar, ticker |
+| `--signal-deep` | `#8A5D00` | Accent text and eyebrows on paper (5.3:1) |
+| `--ok` / `--alert` | `#3F8F4A` / `#C0392B` | "In stock" / form errors only |
 
 Rules:
-- Blue is only for things you can press. Green is only for stock.
-- No gradients, no glows. The only texture is the granule stipple in the drawings.
-- Focus ring: 2px `--chalk`, 2px offset, on every interactive element.
+- Yellow text only on dark. On paper, accents use `--signal-deep`.
+- Ink text on yellow (12:1). Never white on yellow.
+- Product photos sit on white (`#fff`) panels so cut-out manufacturer shots don't float on paper.
+- Focus ring: 3px `--signal`, 3px offset.
 
 ## Type
 
-```css
---font: "Archivo Variable", "Archivo", "Arial Narrow", system-ui, sans-serif;
-```
+`--font: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;`
 
-Scale (classical, 16px base; display steps are condensed, `font-stretch: 68%`):
+| Class | Size | Width | Weight | Use |
+|---|---|---|---|---|
+| `.s-display-xl` | clamp(34px, 8.4vw, 132px) | 118 (104 < 600px) | 850 | Hero and page titles |
+| `.s-display-lg` | clamp(38px, 5.4vw, 84px) | 118 | 850 | Section headlines |
+| `.s-display-md` | clamp(30px, 3.4vw, 52px) | 118 | 850 | Sub-sections, category heads |
+| `.s-h3` | 22px | 108 | 750 | Card and panel headings |
+| body | 17px / 1.55 | 100 | 400 | Text |
+| `.s-eyebrow` | 13px, 0.22em | 100 | 700 | Section labels |
 
-| Token | Size | Line height | Weight | Width | Use |
-|---|---|---|---|---|---|
-| `--t-small` | 14px | 1.45 | 450 | 100% | Notes, captions, footer |
-| `--t-body` | 17px | 1.55 | 400 | 100% | Body, inputs, buttons |
-| `--t-lead` | clamp(18px, 1.6vw, 21px) | 1.5 | 400 | 100% | Page ledes |
-| `--t-h3` | clamp(21px, 2vw, 24px) | 1.15 | 700 | 80% | Product names in lists, sub-sections |
-| `--t-h2` | clamp(30px, 4vw, 48px) | 1.0 | 720 | 68% | Section headings |
-| `--t-h1` | clamp(40px, 6.5vw, 76px) | 0.95 | 740 | 64% | Page titles |
-| `--t-price` | clamp(28px, 3.2vw, 40px) | 1 | 680 | 72% | The price on product pages |
+## Space and shape
 
-## Space, shape, elevation
-
-- 4px base; use multiples. Section padding `clamp(48px, 8vw, 104px)` top and bottom.
-- Containers: page `76rem`, prose `40rem`, with `clamp(16px, 4vw, 40px)` side gutters.
-- Radius: `--r-control` 4px (buttons, inputs, chips), `--r-panel` 8px (panels, drawings). Nothing pill-shaped except the cart count badge. Construction is square; the slight radius keeps it from reading as a newspaper.
-- Elevation: borders, not shadows. The only shadow is on the cart drawer and the sticky header once scrolled.
-- Control heights: 44px default, 52px for the main buy and WhatsApp buttons.
+- Container `--wrap` 1360px plus `--gutter` clamp(20px, 4vw, 56px).
+- Sections `--section` clamp(80px, 11vw, 160px) top and bottom.
+- Radius 4px on controls only. Cards and panels are square.
+- Elevation by borders. Shadow only on hovered product cards, the feature roll photo and the floating WhatsApp button.
 
 ## Motion
 
-```css
---ease-out: cubic-bezier(0.25, 1, 0.5, 1);
-```
-Durations: 120ms press, 160ms hover and colour, 240ms the cart drawer. The only unprompted motion is the section drawing's layers stacking once on first load (≤900ms total, skipped under `prefers-reduced-motion`). Adding to the cart animates the cart count, because it answers the person's action.
+`--ease: cubic-bezier(0.22, 1, 0.36, 1)`. Library components in `src/components/store/motion/`:
+
+| Component | Library | Use |
+|---|---|---|
+| `SmoothScroll` | lenis | Wraps the store layout |
+| `Reveal`, `RevealGroup`/`RevealItem` | motion | Fade-up on enter, staggered lists, once |
+| `ParallaxImage` | motion | Photos that drift on scroll inside a clipped frame |
+| `HomeHero` | motion | Masked line-by-line headline, parallax background |
+| `Carousel` | embla-carousel-react (+ autoplay) | Product and solution sliders with progress bar |
+| `Ticker` | react-fast-marquee | The applications strip |
+| `StatNumber` | @number-flow/react | Proof figures from `site.stats` |
+
+CSS transitions only for hover/focus (colour, underline scale, image zoom on hover).
