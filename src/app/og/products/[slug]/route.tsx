@@ -2,9 +2,16 @@ import { ImageResponse } from "next/og";
 
 import { site } from "@/content/site";
 import { OG, ogFonts } from "@/lib/og/fonts";
-import { getStoreProduct } from "@/lib/storefront";
+import { getStoreProduct, listStoreProducts } from "@/lib/storefront";
 
 export const runtime = "nodejs";
+// Rendered at build time: the font files it reads aren't shipped to the server at runtime.
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+export async function generateStaticParams() {
+  return (await listStoreProducts()).map((product) => ({ slug: product.slug }));
+}
 
 const size = { width: 1200, height: 630 };
 
