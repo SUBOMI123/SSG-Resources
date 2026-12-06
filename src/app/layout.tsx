@@ -1,9 +1,19 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+
+import { getSiteUrl, site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "SSG Inventory",
-  description: "Digital inventory and order management system",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: `${site.name}: construction and waterproofing materials`,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#E2E1DC",
 };
 
 export default function RootLayout({
@@ -12,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-NG">
       <body>{children}</body>
     </html>
   );

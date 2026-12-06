@@ -68,6 +68,16 @@ A complete inventory tracking, order management, and invoicing system built with
 | `npm run release:check:prod` | Fail if production env requirements are missing |
 | `npm run db:migrate:deploy` | Apply Prisma migrations to the target production database |
 
+### Storefront
+
+The public site lives in `src/app/(store)` with its own stylesheet (`store.css`); admin keeps `globals.css`.
+
+- Design rules, tokens and copy guidance: `.claude/skills/ssg-ui` (with `.claude/skills/frontend-design`)
+- Business facts (address, delivery areas, payment methods, hours): `src/content/site.ts`. Empty fields are hidden, so only fill in what's true.
+- Categories, buyer-facing product names, specs and photos: `src/content/catalog.ts`, keyed by SKU. Prices and stock come from admin.
+- SEO: per-page metadata, `src/app/sitemap.ts`, `src/app/robots.ts`, JSON-LD on product and category pages, preview images at `/og/products/[slug]`.
+- Set `NEXT_PUBLIC_SITE_URL` in production so canonical links and the sitemap use the real domain.
+
 ### Admin Workflows
 
 - Inventory management: `/admin/inventory`
@@ -100,6 +110,7 @@ Deployment is automated via GitHub Actions:
 - `DATABASE_URL` → Supabase connection string
 - `ADMIN_AUTH_SECRET` → Strong random secret for admin sessions
 - `BUSINESS_WHATSAPP_NUMBER` → Business WhatsApp number used for customer checkout handoff
+- `NEXT_PUBLIC_SITE_URL` → Public store address, for canonical links and the sitemap
 - `PAYSTACK_SECRET_KEY` → Live Paystack key (when enabled)
 - `PAYSTACK_PUBLIC_KEY` → Live Paystack public key (when enabled)
 
@@ -112,7 +123,7 @@ Deployment is automated via GitHub Actions:
 6. Run `npm run release:check:prod`
 7. Verify `/api/health` returns `ok` or expected warnings after deployment
 
-See [DEPLOYMENT.md](/Users/subomi/Desktop/SSG-Resources/DEPLOYMENT.md:1) for the exact deployment sequence.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the exact deployment sequence.
 
 ### Troubleshooting
 

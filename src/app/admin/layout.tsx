@@ -1,8 +1,16 @@
+import "../globals.css";
+
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AdminLogoutButton } from "@/components/AdminLogoutButton";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { getCurrentAdmin } from "@/lib/admin-auth";
+
+export const metadata: Metadata = {
+  title: "Admin",
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({
   children,

@@ -109,20 +109,26 @@ function mapOrderSummary<T extends {
 export async function createCheckoutOrder(
   request: CheckoutRequest,
 ): Promise<CheckoutResponse | CheckoutError> {
-  if (
-    !request.customer_name.trim() ||
-    !request.customer_email.trim() ||
-    !request.customer_phone.trim()
-  ) {
-    return { code: "INVALID_REQUEST", message: "Customer name, email, and phone are required." };
+  // Web buyers confirm on WhatsApp, so email is optional; the phone number is what matters.
+  if (!request.customer_name.trim()) {
+    return { code: "INVALID_REQUEST", message: "Enter your name." };
+  }
+
+  if (request.customer_phone.replace(/\D/g, "").length < 10) {
+    return { code: "INVALID_REQUEST", message: "Enter a phone number we can reach you on WhatsApp." };
+  }
+
+  const email = request.customer_email.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { code: "INVALID_REQUEST", message: "Check the email address, or leave it empty." };
   }
 
   if (!request.delivery_address.trim()) {
-    return { code: "INVALID_REQUEST", message: "Delivery address is required." };
+    return { code: "INVALID_REQUEST", message: "Enter the delivery address for the site." };
   }
 
   if (request.items.length === 0) {
-    return { code: "INVALID_REQUEST", message: "At least one item is required for checkout." };
+    return { code: "INVALID_REQUEST", message: "Your order is empty. Add a product first." };
   }
 
   return createOrderInternal({

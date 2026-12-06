@@ -1,3 +1,5 @@
+import { displayNameForSku } from "@/content/catalog";
+import { formatNaira } from "@/lib/format";
 import type { OrderPublicSummary } from "@/types/order";
 
 const DEFAULT_WHATSAPP_NUMBER = "+234 800 000 0000";
@@ -37,11 +39,12 @@ export function buildCheckoutWhatsAppUrl(order: Pick<
     "",
     "Items:",
     ...order.items.map(
-      (item) => `- ${item.product_name} x ${item.quantity} (₦${item.line_total.toLocaleString()})`,
+      (item) =>
+        `- ${displayNameForSku(item.product_sku, item.product_name)} x ${item.quantity} (${formatNaira(item.line_total)})`,
     ),
     "",
-    `Total: ₦${order.total.toLocaleString()}`,
-    "Please confirm payment steps and order processing.",
+    `Total before delivery: ${formatNaira(order.total)}`,
+    "Please confirm payment and delivery.",
   ];
 
   return `https://wa.me/${getBusinessWhatsAppNumber()}?text=${encodeURIComponent(lines.join("\n"))}`;
