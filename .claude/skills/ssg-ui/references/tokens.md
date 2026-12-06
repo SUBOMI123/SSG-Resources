@@ -2,25 +2,29 @@
 
 Plain CSS custom properties in `src/app/(store)/store.css`, declared once on `.store`. Components use the variables; a hex literal anywhere else is a bug (the OG image palette in `src/lib/og/fonts.ts` mirrors them because CSS variables don't exist there).
 
-## Colour: trade yard
+## Colour
 
-| Token | Value | Role |
-|---|---|---|
-| `--ink` / `--ink-2` / `--ink-3` | `#0F0E0C` / `#171512` / `#221F1B` | Dark bands, header, footer, cards on dark |
-| `--ink-line` / `--ink-line-strong` | paper at 14% / 32% | Hairlines and control borders on dark |
-| `--ink-muted` | `#A39D90` | Secondary text on dark (7:1 on ink) |
-| `--paper` / `--paper-2` | `#F3F0E9` / `#E8E3D8` | Light bands, form inputs |
-| `--paper-line` / `--paper-line-strong` | ink at 14% / 40% | Hairlines and control borders on paper |
-| `--paper-muted` | `#5C564B` | Secondary text on paper (6.4:1) |
-| `--signal` / `--signal-press` | `#FFC21A` / `#E6A800` | Primary buttons, accents on dark, top bar, ticker |
-| `--signal-deep` | `#8A5D00` | Accent text and eyebrows on paper (5.3:1) |
-| `--ok` / `--alert` | `#3F8F4A` / `#C0392B` | "In stock" / form errors only |
+Three palettes share one set of token names. Navy is the default on `.store`; the others apply with `data-theme="copper"` or `data-theme="mineral"`. `ThemePicker` switches them on previews (hidden in production). Once the business chooses, make that palette the default and delete the others and the picker.
+
+| Token | Navy & sky | Charcoal & copper | Forest & sand | Role |
+|---|---|---|---|---|
+| `--ink` | `#0B1B2D` | `#161311` | `#0F1D17` | Dark bands, header, footer, text on paper |
+| `--ink-2` / `--ink-3` | `#102338` / `#182F49` | `#1E1A17` / `#2A2420` | `#15271F` / `#1E3329` | Cards on dark |
+| `--ink-muted` | `#9AACC0` | `#A99C90` | `#9DB0A5` | Secondary text on dark |
+| `--paper` / `--paper-2` | `#F1F3F5` / `#E1E6EC` | `#F4F0EA` / `#E9E1D6` | `#F1F0EA` / `#E2E3D9` | Light bands, inputs |
+| `--paper-muted` | `#4C5868` | `#5E5247` | `#4E5A52` | Secondary text on paper |
+| `--signal` | `#4FB3F6` | `#E0773C` | `#D8B46A` | Primary buttons, accents on dark, top bar, ticker |
+| `--signal-deep` | `#0F5FA8` | `#A44B16` | `#7A5A16` | Accent text and eyebrows on paper |
+
+Lines are derived: `--ink-line(-strong)` is paper at 14% / 32%, `--paper-line(-strong)` is ink at 14% / 40%, through the `--ink-rgb`, `--paper-rgb` and `--signal-rgb` triplets. Write translucent colours as `rgb(var(--ink-rgb) / 0.6)`, never as literal rgba.
 
 Rules:
-- Yellow text only on dark. On paper, accents use `--signal-deep`.
-- Ink text on yellow (12:1). Never white on yellow.
-- Product photos sit on white (`#fff`) panels so cut-out manufacturer shots don't float on paper.
+- Signal-coloured text only on dark. On paper, accents use `--signal-deep`.
+- Ink text on signal buttons (every palette's signal is light enough).
+- Product photos sit on white panels.
+- `--ok` `#3F8F4A` for "In stock", `--alert` `#C0392B` for form errors.
 - Focus ring: 3px `--signal`, 3px offset.
+- `src/lib/og/fonts.ts` mirrors the default palette for share images.
 
 ## Type
 

@@ -27,9 +27,9 @@ export async function ogFonts() {
 
 /** Palette for social images (CSS variables don't exist there). Mirrors store.css tokens. */
 export const OG = {
-  ink: "#0F0E0C",
-  inkSoft: "#1C1A17",
-  paper: "#F3F0E9",
-  muted: "#A39D90",
-  signal: "#FFC21A",
+  ink: "#0B1B2D",
+  inkSoft: "#102338",
+  paper: "#F1F3F5",
+  muted: "#9AACC0",
+  signal: "#4FB3F6",
 };

@@ -4,6 +4,7 @@ import { FloatingWhatsApp } from "@/components/store/FloatingWhatsApp";
 import { SiteFooter } from "@/components/store/SiteFooter";
 import { SiteHeader } from "@/components/store/SiteHeader";
 import { SmoothScroll } from "@/components/store/motion/SmoothScroll";
+import { ThemePicker } from "@/components/store/ThemePicker";
 import { buildWhatsAppLink, getWhatsAppDisplayNumber, site } from "@/content/site";
 import { listCategorySummaries } from "@/lib/storefront";
 
@@ -26,6 +27,7 @@ export default async function StoreLayout({ children }: Readonly<{ children: Rea
         </main>
         <SiteFooter categories={categories} />
         <FloatingWhatsApp href={whatsapp} />
+        <ThemePicker />
       </div>
     </SmoothScroll>
   );
