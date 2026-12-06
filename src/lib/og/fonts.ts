@@ -31,5 +31,5 @@ export const OG = {
   inkSoft: "#102338",
   paper: "#F1F3F5",
   muted: "#9AACC0",
-  signal: "#4FB3F6",
+  signal: "#2E95DC",
 };

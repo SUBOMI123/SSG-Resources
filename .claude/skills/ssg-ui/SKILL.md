@@ -9,7 +9,7 @@ Design craft comes from the `frontend-design` skill; this skill holds SSG's dire
 
 SSG Resources is a **wholesale** supplier of construction materials in Nigeria, starting with bitumen waterproofing: torch-on membrane rolls (2, 3, 4 mm), mineral-finish cap rolls and primer, bought from Egyptian manufacturers (Insutech, and a second maker recorded in `src/content/site.ts`). Buyers are contractors and applicators, developers, building-material stores and institutions. They buy by the pallet, not the roll. **There is no online ordering and no public price**: every path ends in a trade quote request (WhatsApp first, email fallback).
 
-The brand is **trade yard**: the look of a serious building-materials distributor, modelled on how manufacturers like Insutech present themselves (dark industrial grounds, very large uppercase display type, spec chips, systems and solutions, request-a-quote everywhere) but with SSG's own palette: a dark ground, a light paper ground and one **signal** accent. The palette is being chosen: navy & sky (default), charcoal & copper, forest & sand, all in `references/tokens.md`. Real photography carries the mood; type carries the hierarchy.
+The brand is **trade yard**: the look of a serious building-materials distributor, modelled on how manufacturers like Insutech present themselves (dark industrial grounds, very large uppercase display type, spec chips, systems and solutions, request-a-quote everywhere) but with SSG's own palette: a dark ground, a light paper ground and one **signal** accent. The palette is navy and sky blue (water, dependability), set out in `references/tokens.md`. Real photography carries the mood; type carries the hierarchy.
 
 Visual authority, in order: the user's words, this skill, `references/tokens.md`, then the current code.
 
@@ -29,7 +29,7 @@ Visual authority, in order: the user's words, this skill, `references/tokens.md`
 **Quote, not cart.** No prices, carts, checkout or "add to order" on the storefront. Every product and section leads to `/quote` (prefill with `?product=<slug>` or `?interest=<expansion-slug>`) or to WhatsApp. Stock shows only as "In stock" or "On order"; never counts.
 
 <!-- rule:one-signal -->
-**One signal colour.** `--signal` marks the primary action, the accent words in a headline, eyebrows and index numbers. On paper backgrounds use `--signal-deep` for text (the light signal fails contrast on paper). One signal button per view. Never hard-code a colour: use the tokens so palettes keep working.
+**One signal colour.** `--signal` marks the primary action, the accent words in a headline, eyebrows and index numbers. On paper backgrounds use `--signal-deep` for text (sky blue is too light for text on paper). One signal button per view. Never hard-code a colour: use the tokens.
 
 <!-- rule:libraries-not-handmade -->
 **Animate with the libraries, draw nothing by hand.** Motion comes from `motion/react` (reveals, parallax, menus), `lenis` (smooth scroll), `embla-carousel-react` (sliders), `react-fast-marquee` (ticker) and `@number-flow/react` (counters), through the wrappers in `src/components/store/motion/`. Icons come from `lucide-react`. No hand-drawn SVG illustrations, no hand-written keyframe animations; CSS handles only hover and focus transitions. Every animation respects `prefers-reduced-motion`.
