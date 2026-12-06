@@ -26,6 +26,13 @@ const checks = [
     required: productionMode,
   },
   {
+    name: "NEXT_PUBLIC_SITE_URL",
+    ok: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
+    message:
+      "The public address of the store (e.g. https://www.example.com). Used for canonical links, the sitemap and structured data. Falls back to the Vercel URL, which search engines should not index as the main address.",
+    required: false,
+  },
+  {
     name: "PAYSTACK_SECRET_KEY",
     ok: Boolean(process.env.PAYSTACK_SECRET_KEY),
     message: "Required only when live Paystack verification is being enabled.",

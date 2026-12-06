@@ -8,3 +8,4 @@ dist
 prisma/.env.local
 *.log
 .DS_Store
+*.tsbuildinfo
