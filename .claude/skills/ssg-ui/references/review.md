@@ -12,7 +12,7 @@ Screenshot at 390, 768 and 1440 wide after scrolling the page once (reveals only
 ## 2. Craft
 
 - [ ] Animations come from the motion wrappers; no `@keyframes` in `store.css`, no hand-drawn SVG illustrations.
-- [ ] Yellow text only on dark grounds; one yellow button per view.
+- [ ] Signal-coloured text only on dark grounds; one signal button per view; no colour literals outside the token blocks.
 - [ ] No hex literals outside the token block.
 - [ ] Reduced motion: hero, reveals, parallax, ticker and smooth scroll all stand still.
 

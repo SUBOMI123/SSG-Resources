@@ -16,15 +16,15 @@ Applies to everything under `src/app/(store)`. Content: the database (which prod
 
 ## Chrome
 
-- **Top bar:** yellow, "Wholesale only" tag, one-line positioning, phone.
-- **Header:** sticky ink bar, wordmark, five nav links with yellow underline on hover/active, "Request a quote" button. Below 1080px: menu button opening a full-screen menu (Motion clip-path reveal, staggered links, product ranges).
+- **Top bar:** signal colour, "Wholesale only" tag, one-line positioning, phone.
+- **Header:** sticky ink bar, wordmark, five nav links with signal underline on hover/active, "Request a quote" button. Below 1080px: menu button opening a full-screen menu (Motion clip-path reveal, staggered links, product ranges).
 - **Footer:** big "Pricing a job?" CTA, brand facts (only filled ones), product and trade links, manufacturer-rights line.
 - **Floating WhatsApp** button bottom-right, hidden when no number is set.
 
 ## Home page, in order
 
 1. **Hero:** full-bleed site photo with parallax and shade; eyebrow; three-line masked headline (one accent line); lede; "Request a trade quote" + "Browse the catalogue"; base strip with suppliers and range facts.
-2. **Ticker:** applications in yellow.
+2. **Ticker:** applications on the signal colour.
 3. **The range:** ruled list of categories; hover inverts the row and peeks the category photo.
 4. **Feature:** the most-ordered line with spec chips (used for, thicknesses in stock, supplied as) and the roll photo.
 5. **Catalogue carousel:** product cards.
