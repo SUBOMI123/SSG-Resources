@@ -26,7 +26,7 @@ Visual authority, in order: the user's words, this skill, `references/tokens.md`
 ## 2. Named rules (product rules, not taste)
 
 <!-- rule:quote-not-cart -->
-**Quote, not cart.** No prices, carts, checkout or "add to order" on the storefront. Every product and section leads to `/quote` (prefill with `?product=<slug>` or `?interest=<expansion-slug>`) or to WhatsApp. Stock shows only as "In stock" or "On order"; never counts.
+**Quote, not cart.** No prices, carts, checkout or "add to order" on the storefront. Every product and section leads to `/quote` (prefill with `?product=<slug>` or `?interest=<expansion-slug>`) or to WhatsApp. No stock levels or counts: availability is "Confirmed with your quote".
 
 <!-- rule:one-signal -->
 **One signal colour.** `--signal` marks the primary action, the accent words in a headline, eyebrows and index numbers. On paper backgrounds use `--signal-deep` for text (sky blue is too light for text on paper). One signal button per view. Never hard-code a colour: use the tokens.
@@ -55,4 +55,4 @@ Visual authority, in order: the user's words, this skill, `references/tokens.md`
 1. The one job of the page or section, in one sentence.
 2. The section rhythm: alternate dark (`.s-section-dark`) and paper (`.s-section-light`) bands; photo bands use `ParallaxImage` with a shade.
 3. Every state: hover, focus-visible, disabled, empty, error, no-WhatsApp (buttons hide; quote form falls back to email, then phone).
-4. Real content from `src/content/` and the database. No lorem ipsum.
+4. Real content from `src/content/`. No database calls on the storefront. No lorem ipsum.

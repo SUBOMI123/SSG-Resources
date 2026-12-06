@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -94,15 +94,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 </div>
                 <div>
                   <dt>Availability</dt>
-                  <dd className={product.stock === "in" ? "s-ok" : undefined}>
-                    {product.stock === "in" ? (
-                      <>
-                        <Check size={16} aria-hidden="true" /> In stock
-                      </>
-                    ) : (
-                      "On order: ask for lead time"
-                    )}
-                  </dd>
+                  <dd>Confirmed with your quote</dd>
                 </div>
               </dl>
 

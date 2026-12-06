@@ -1,6 +1,6 @@
 # Storefront
 
-Applies to everything under `src/app/(store)`. Content: the database (which products are active, in stock or not), `src/content/catalog.ts` (categories, names, summaries, uses, specs, photos), `src/content/marketing.ts` (solutions, audiences, order steps, expansion lines) and `src/content/site.ts` (business facts, suppliers, stats, minimum order).
+Applies to everything under `src/app/(store)`. The storefront never touches the database: it must load even when the admin side's database is down. Content: `src/content/catalog.ts` (the product list itself, slugs, categories, names, summaries, uses, specs, photos), `src/content/marketing.ts` (solutions, audiences, order steps, expansion lines) and `src/content/site.ts` (business facts, suppliers, stats, minimum order).
 
 ## Information architecture
 
@@ -26,7 +26,7 @@ Applies to everything under `src/app/(store)`. Content: the database (which prod
 1. **Hero:** full-bleed site photo with parallax and shade; eyebrow; three-line masked headline (one accent line); lede; "Request a trade quote" + "Browse the catalogue"; base strip with suppliers and range facts.
 2. **Ticker:** applications on the signal colour.
 3. **The range:** ruled list of categories; hover inverts the row and peeks the category photo.
-4. **Feature:** the most-ordered line with spec chips (used for, thicknesses in stock, supplied as) and the roll photo.
+4. **Feature:** the most-ordered line with spec chips (used for, thicknesses, supplied as) and the roll photo.
 5. **Catalogue carousel:** product cards.
 6. **Stats:** only if `site.stats` has entries.
 7. **Solutions carousel:** autoplaying photo cards.
@@ -40,7 +40,7 @@ Dark hero: product photo on white (contain), eyebrow, display name, summary, key
 
 ## Quote form
 
-Client component `QuoteForm`: quantity steppers for every product, toggle chips for expansion interests, contact fields, validation (name, 10-digit phone, location, at least one line or a note). Submits by opening WhatsApp with the request written out; falls back to `mailto:` when only `site.email` is set; shows phone instructions when neither exists. It does not save to the database yet.
+Client component `QuoteForm`: quantity steppers for every product, toggle chips for expansion interests, contact fields, validation (name, 10-digit phone, location, at least one line or a note). Submits by opening WhatsApp with the request written out; falls back to `mailto:` when only `site.email` is set; shows phone instructions when neither exists. It saves nothing.
 
 ## Imagery
 
