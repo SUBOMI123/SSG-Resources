@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const data = await load(slug);
   if (!data) return { title: "Category not found", robots: { index: false } };
   return {
-    title: `${data.category.name}, wholesale`,
+    title: data.category.name,
     description: clip(`${data.category.intro} Trade quotes from ${site.name}.`, 160),
     alternates: { canonical: `/categories/${slug}` },
   };

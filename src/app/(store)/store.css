@@ -7,6 +7,13 @@
 
 @import "@fontsource-variable/archivo/wdth.css";
 
+/* The page itself: no browser margin, and navy behind overscroll. Scoped with :has so admin is untouched. */
+html:has(.store),
+body:has(.store) {
+  margin: 0;
+  background: #0b1b2d;
+}
+
 /* ---------- Tokens ---------- */
 
 /* Palette: navy and sky. */
@@ -429,17 +436,6 @@ html.s-menu-open {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-}
-
-.s-topbar-tag {
-  flex: none;
-  background: var(--ink);
-  color: var(--signal);
-  padding: 3px 8px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
 .s-topbar-phone {

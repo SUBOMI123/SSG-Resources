@@ -26,7 +26,7 @@ export function SiteFooter({ categories }: { categories: { slug: string; name: s
         <div className="s-footer-grid">
           <div className="s-footer-brand">
             <Logo />
-            <p>{site.description}</p>
+            <p>Bitumen membranes, mineral-finish roofing rolls and primers, supplied by the pallet to contractors, developers and building-material stores in Nigeria.</p>
             <dl className="s-footer-facts">
               {isWhatsAppConfigured() ? (
                 <div>
@@ -93,7 +93,7 @@ export function SiteFooter({ categories }: { categories: { slug: string; name: s
 
         <p className="s-footer-base">
           <span>
-            © {new Date().getFullYear()} {site.name}. Wholesale supply only.
+            © {new Date().getFullYear()} {site.name}.
           </span>
           {site.suppliers.length ? (
             <span>

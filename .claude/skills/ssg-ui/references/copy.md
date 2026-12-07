@@ -4,6 +4,8 @@
 
 A wholesale materials supplier talking to a contractor, a developer's buyer or a store owner: plain, specific, confident, no fuss. Trade vocabulary: roll, pallet, load, thickness, primer, cap roll, torch-on, build-up, bill of quantities (BOQ), trade price, lead time, site delivery, collection. Headlines are short and punchy in uppercase display type ("Waterproofing by the pallet, not the roll."); body copy stays plain.
 
+Show scale, don't label it. The client asked not to repeat "wholesale" across the site: let pallets, loads, buyer types, trade accounts and quote-by-quantity carry it. The word itself belongs only in metadata (home title, descriptions) where search needs it.
+
 ## Rules
 
 - Name things the way a buyer would: "Waterproofing membranes", not "Roll materials". "In stock", not "Live availability".

@@ -50,7 +50,7 @@ export function HomeHero({
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease }}
         >
-          Wholesale waterproofing supply · Nigeria
+          Bitumen waterproofing · Nigeria
         </motion.p>
 
         <h1 id="hero-title" className="s-display s-display-xl s-hero-title">

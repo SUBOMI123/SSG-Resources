@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   const description = `${product.name}. ${product.summary || product.category.short} Wholesale supply and trade quotes from ${site.name}.`;
   return {
-    title: `${product.name}, wholesale`,
+    title: product.name,
     description: clip(description, 160),
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {

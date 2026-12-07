@@ -41,8 +41,7 @@ export function SiteHeader({
       <div className="s-topbar">
         <div className="s-wrap s-topbar-row">
           <p>
-            <span className="s-topbar-tag">Wholesale only</span>
-            Trade supply of waterproofing for contractors, developers and building-material stores.
+            Supplying contractors, developers and building-material stores.
           </p>
           {whatsappNumber ? (
             <a href={`tel:${whatsappNumber.replace(/[^\d+]/g, "")}`} className="s-topbar-phone">
