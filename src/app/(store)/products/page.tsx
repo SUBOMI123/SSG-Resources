@@ -51,7 +51,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
             ? `${products.length} ${products.length === 1 ? "product" : "products"} found.`
             : "Everything we supply, with specs and where it goes. Prices are quoted by volume, so add what you need to a quote request."
         }
-        image={{ src: "/images/site/warehouse-pallets.jpg", alt: "" }}
+        image={{ src: "/images/products/membrane-rolls-pair.webp", alt: "" }}
       >
         <form action="/products" className="s-search" role="search">
           <Search size={20} aria-hidden="true" />

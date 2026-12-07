@@ -67,7 +67,7 @@ export default function TradePage() {
       <section className="s-section s-section-dark">
         <div className="s-wrap s-split">
           <Reveal className="s-split-media">
-            <ParallaxImage src="/images/site/warehouse-pallets.jpg" alt="Pallets of stock in a warehouse" sizes="(max-width: 900px) 100vw, 50vw" />
+            <ParallaxImage src="/images/site/materials-truck.jpg" alt="Truck being loaded with building materials at a warehouse" sizes="(max-width: 900px) 100vw, 50vw" />
           </Reveal>
           <div>
             <Reveal>
