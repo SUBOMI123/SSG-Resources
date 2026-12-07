@@ -8,8 +8,7 @@ Licence: https://www.pexels.com/license/
 | File | Source |
 | --- | --- |
 | site/site-team.jpg | https://www.pexels.com/photo/construction-workers-on-the-building-site-10202865/ |
-| site/warehouse-pallets.jpg | https://www.pexels.com/photo/forklift-in-warehouse-17229385/ |
-| site/truck-loading.jpg | https://www.pexels.com/photo/forklift-operators-loading-pallets-on-truck-34585120/ (Caleb Oquendo) |
+| site/materials-truck.jpg | https://www.pexels.com/photo/truck-with-open-back-door-19589425/ |
 | site/foundation-pour.jpg | https://www.pexels.com/photo/man-working-at-construction-site-26107201/ (Piotr Jachowicz) |
 | site/town-rooftops.jpg | https://www.pexels.com/photo/top-view-of-houses-and-building-roofs-3172830/ |
 | site/blockwork.jpg | https://www.pexels.com/photo/a-construction-worker-using-a-hammer-on-concrete-wall-11977314/ |
