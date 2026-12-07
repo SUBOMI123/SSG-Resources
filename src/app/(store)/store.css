@@ -7,6 +7,13 @@
 
 @import "@fontsource-variable/archivo/wdth.css";
 
+/* The page itself: no browser margin, and navy behind overscroll. Scoped with :has so admin is untouched. */
+html:has(.store),
+body:has(.store) {
+  margin: 0;
+  background: #0b1b2d;
+}
+
 /* ---------- Tokens ---------- */
 
 /* Palette: navy and sky. */
