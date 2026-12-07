@@ -16,7 +16,7 @@ Applies to everything under `src/app/(store)`. The storefront never touches the 
 
 ## Chrome
 
-- **Top bar:** signal colour, "Wholesale only" tag, one-line positioning, phone.
+- **Top bar:** signal colour, who we supply in one line, phone.
 - **Header:** sticky ink bar, wordmark, five nav links with signal underline on hover/active, "Request a quote" button. Below 1080px: menu button opening a full-screen menu (Motion clip-path reveal, staggered links, product ranges).
 - **Footer:** big "Pricing a job?" CTA, brand facts (only filled ones), product and trade links, manufacturer-rights line.
 - **Floating WhatsApp** button bottom-right, hidden when no number is set.

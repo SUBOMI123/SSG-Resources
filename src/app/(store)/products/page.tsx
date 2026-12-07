@@ -24,7 +24,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
     };
   }
   return {
-    title: "Wholesale waterproofing catalogue",
+    title: "Waterproofing catalogue",
     description: `Bitumen membranes, mineral cap rolls and primer supplied wholesale by ${site.name}. Specs for every product and trade quotes by volume.`,
     alternates: { canonical: "/products" },
   };

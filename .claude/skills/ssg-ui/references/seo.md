@@ -6,7 +6,7 @@ Buyers search for the material and often a place: "waterproofing membrane suppli
 
 - **Server-rendered pages.** Catalogue, category, product and solution pages are server components.
 - **One `h1` per page** matching search intent.
-- **Titles:** `{Page} | SSG Resources` (template in the root layout), under 60 characters. Product and category titles end in ", wholesale". Descriptions 140–160 characters.
+- **Titles:** `{Page} | SSG Resources` (template in the root layout), under 60 characters. Product and category titles are just the name; "wholesale" goes in the home title and meta descriptions, not on the page. Descriptions 140–160 characters.
 - **Canonical URLs** on every indexable page, from `NEXT_PUBLIC_SITE_URL`. Search results are `noindex, follow`.
 - **Not indexed:** `/documents/*`, `/admin/*`, `/api/*`.
 - **Sitemap:** home, catalogue, categories with products, products, solutions, trade, quote, delivery, contact.

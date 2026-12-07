@@ -39,7 +39,7 @@ export default async function Image() {
             <div style={{ display: "flex", color: OG.signal }}>BY THE PALLET.</div>
           </div>
           <div style={{ display: "flex", fontSize: 32, fontWeight: 500 }}>
-            Wholesale membranes, cap rolls and primer. Trade quotes across Nigeria.
+            Membranes, cap rolls and primer for contractors and developers across Nigeria.
           </div>
         </div>
       </div>
