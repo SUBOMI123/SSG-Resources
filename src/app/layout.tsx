@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  openGraph: { siteName: site.name, locale: "en_NG", type: "website" },
 };
 
 export const viewport: Viewport = {

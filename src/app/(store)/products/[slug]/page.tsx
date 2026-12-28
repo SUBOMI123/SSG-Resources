@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       type: "website",
+      siteName: site.name,
       title: product.name,
       description: product.summary,
       url: `/products/${product.slug}`,

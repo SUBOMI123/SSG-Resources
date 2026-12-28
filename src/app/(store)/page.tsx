@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { HomeHero } from "@/components/store/HomeHero";
-import { JsonLd, organizationData } from "@/components/store/JsonLd";
+import { JsonLd, organizationData, websiteData } from "@/components/store/JsonLd";
 import { Carousel } from "@/components/store/motion/Carousel";
 import { ParallaxImage } from "@/components/store/motion/ParallaxImage";
 import { Reveal, RevealGroup, RevealItem } from "@/components/store/motion/Reveal";
@@ -48,6 +48,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={websiteData()} />
       <JsonLd data={organizationData()} />
 
       <HomeHero
