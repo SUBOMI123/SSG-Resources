@@ -44,7 +44,7 @@ export type WaybillDocument = {
 };
 
 const BUSINESS_PROFILE: BusinessProfile = {
-  name: "SSG Resources",
+  name: "SSG Global Resources Limited",
   support_email: "orders@ssg-resources.local",
   support_phone: "+234 800 000 0000",
   address: "Lagos, Nigeria",

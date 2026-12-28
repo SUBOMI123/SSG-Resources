@@ -17,9 +17,11 @@ const NAV = [
 ];
 
 export function SiteHeader({
+  businessName,
   categories,
   whatsappNumber,
 }: {
+  businessName: string;
   categories: { slug: string; name: string }[];
   whatsappNumber: string | null;
 }) {
@@ -54,8 +56,8 @@ export function SiteHeader({
 
       <header className={`s-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="s-wrap s-header-row">
-          <Link href="/" className="s-logo-link" aria-label="SSG Resources home">
-            <Logo />
+          <Link href="/" className="s-logo-link" aria-label={`${businessName} home`}>
+            <Logo name={businessName} priority />
           </Link>
 
           <nav className="s-nav" aria-label="Main">

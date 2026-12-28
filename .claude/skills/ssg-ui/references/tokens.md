@@ -16,6 +16,10 @@ Plain CSS custom properties in `src/app/(store)/store.css`, declared once on `.s
 
 Why: navy and sky read as water and dependability, fit a waterproofing supplier, and stay clear of Insutech's red and black. The client rejected safety yellow, and asked for a darker sky than `#4FB3F6`.
 
+## Logo
+
+`public/images/brand/ssg-logo-light.svg` (white type, red globe) on navy; `ssg-logo.svg` (dark type) on white or paper. Traced from the letterhead because no original file exists; replace both if the designer's file turns up. Don't recolour the globe, stretch the logo or set it below 48px tall (the "GLOBAL RESOURCES" line becomes unreadable). The logo red (`#D9261D`) appears only in the logo, never in the UI.
+
 Lines are derived: `--ink-line(-strong)` is paper at 14% / 32%, `--paper-line(-strong)` is ink at 14% / 40%, through the `--ink-rgb`, `--paper-rgb` and `--signal-rgb` triplets. Write translucent colours as `rgb(var(--ink-rgb) / 0.6)`, never as literal rgba.
 
 Rules:
