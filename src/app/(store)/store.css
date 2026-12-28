@@ -473,31 +473,13 @@ html.s-menu-open {
 }
 
 .s-logo {
-  display: inline-flex;
-  align-items: stretch;
-  font-variation-settings: "wdth" 125;
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 1;
+  display: block;
+  width: auto;
+  height: 64px;
 }
 
-.s-logo-mark {
-  background: var(--signal);
-  color: var(--ink);
-  padding: 9px 10px 7px;
-  font-size: 24px;
-  letter-spacing: -0.02em;
-}
-
-.s-logo-word {
-  display: flex;
-  align-items: center;
-  border: 1.5px solid currentColor;
-  border-left: 0;
-  padding: 0 12px;
-  font-size: 13px;
-  letter-spacing: 0.24em;
-  font-weight: 700;
+.s-footer-brand .s-logo {
+  height: 80px;
 }
 
 .s-nav {
@@ -619,13 +601,8 @@ html.s-menu-open {
     min-height: 70px;
     gap: 12px;
   }
-  .s-logo-mark {
-    font-size: 20px;
-  }
-  .s-logo-word {
-    padding: 0 9px;
-    font-size: 11px;
-    letter-spacing: 0.18em;
+  .s-logo {
+    height: 52px;
   }
 }
 

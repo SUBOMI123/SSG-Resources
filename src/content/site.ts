@@ -39,7 +39,7 @@ export interface SiteFacts {
 }
 
 export const site: SiteFacts = {
-  name: "SSG Resources",
+  name: "SSG Global Resources",
   description:
     "Wholesale supplier of bitumen waterproofing membranes, mineral-finish roofing rolls and primers in Nigeria. Trade quotes for contractors, developers and building-material stores.",
   streetAddress: null,

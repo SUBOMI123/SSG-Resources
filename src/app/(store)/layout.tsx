@@ -20,7 +20,7 @@ export default async function StoreLayout({ children }: Readonly<{ children: Rea
         <a href="#main" className="s-skip">
           Skip to content
         </a>
-        <SiteHeader categories={categories} whatsappNumber={getWhatsAppDisplayNumber()} />
+        <SiteHeader businessName={site.name} categories={categories} whatsappNumber={getWhatsAppDisplayNumber()} />
         <main id="main" className="s-main">
           {children}
         </main>

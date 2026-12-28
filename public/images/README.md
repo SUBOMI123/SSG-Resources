@@ -30,3 +30,5 @@ These come from insutech-eg.com. A reseller usually may show the maker's product
 
 ## Best replacement: your own photos
 Photos of your own warehouse, stacked pallets, your truck loading and your customers' finished roofs will do more for trust than any stock photo. Use landscape shots at least 1600 px wide.
+
+| brand/ssg-logo.svg, brand/ssg-logo-light.svg | Traced from the SSG Global Resources letterhead (company's own logo) |

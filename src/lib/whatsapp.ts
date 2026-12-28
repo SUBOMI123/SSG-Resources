@@ -37,7 +37,7 @@ export function buildCheckoutWhatsAppUrl(order: Pick<
   "reference" | "customer_name" | "customer_phone" | "delivery_address" | "total" | "items"
 >): string | null {
   const lines = [
-    `Hello SSG Resources, I want to confirm this order.`,
+    `Hello SSG Global Resources, I want to confirm this order.`,
     "",
     `Order reference: ${order.reference}`,
     `Customer name: ${order.customer_name}`,

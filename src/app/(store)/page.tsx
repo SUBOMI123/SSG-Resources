@@ -53,7 +53,7 @@ export default async function HomePage() {
       <HomeHero
         lines={["Waterproofing", "by the pallet,", "not the roll."]}
         accentLine={1}
-        lead="SSG Resources supplies bitumen membranes, mineral cap rolls and primer to contractors, developers and building-material stores across Nigeria. Send your quantities and we'll quote trade prices."
+        lead="SSG Global Resources supplies bitumen membranes, mineral cap rolls and primer to contractors, developers and building-material stores across Nigeria. Send your quantities and we'll quote trade prices."
         facts={facts}
         suppliers={site.suppliers.map((supplier) => supplier.name)}
       />
