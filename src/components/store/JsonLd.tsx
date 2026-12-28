@@ -15,13 +15,28 @@ export function absoluteUrl(path: string): string {
   return `${getSiteUrl()}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+/** Tells search engines the site's name, which Google shows above the result. */
+export function websiteData(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": absoluteUrl("/#website"),
+    name: site.name,
+    alternateName: [site.legalName, "SSG Global"],
+    url: absoluteUrl("/"),
+    publisher: { "@id": absoluteUrl("/#organization") },
+  };
+}
+
 export function organizationData(): Record<string, unknown> {
   const base: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": hasAddress() ? "WholesaleStore" : "Organization",
     "@id": absoluteUrl("/#organization"),
     name: site.name,
+    legalName: site.legalName,
     url: absoluteUrl("/"),
+    logo: absoluteUrl("/images/brand/ssg-logo.png"),
     description: site.description,
   };
 

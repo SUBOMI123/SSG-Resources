@@ -9,6 +9,8 @@ import { getBusinessWhatsAppDisplayNumber, getBusinessWhatsAppNumber } from "@/l
 
 export interface SiteFacts {
   name: string;
+  /** The registered company name, for structured data and invoices. */
+  legalName: string;
   description: string;
   /** Street address, e.g. "12 Example Road, Ikeja". Enables LocalBusiness data when set with city. */
   streetAddress: string | null;
@@ -40,6 +42,7 @@ export interface SiteFacts {
 
 export const site: SiteFacts = {
   name: "SSG Global Resources",
+  legalName: "SSG Global Resources Limited",
   description:
     "Wholesale supplier of bitumen waterproofing membranes, mineral-finish roofing rolls and primers in Nigeria. Trade quotes for contractors, developers and building-material stores.",
   streetAddress: null,
