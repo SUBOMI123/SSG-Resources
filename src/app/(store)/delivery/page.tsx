@@ -28,7 +28,7 @@ export default function DeliveryPage() {
         title="Delivery"
         accent="and payment."
         lead="Every order is quoted, so the delivery cost and date are agreed before you pay."
-        image={{ src: "/images/site/materials-truck.jpg", alt: "" }}
+        image={{ src: "/images/stock/truck-insucoat.jpg", alt: "" }}
       />
 
       <section className="s-section s-section-light">

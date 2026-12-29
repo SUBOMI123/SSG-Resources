@@ -55,8 +55,7 @@ export const site: SiteFacts = {
   paymentMethods: [],
   deliveryNotes: [],
   socialProfiles: [],
-  // To confirm: the second supplier was given as "Bitunin". The likely match is BituNil
-  // (Nile Waterproofing Materials, Alexandria, Egypt). Correct the name if it's another brand.
+  // BituNil rolls are made by Nilobit (the name is printed on SSG's stock).
   suppliers: [
     { name: "Insutech", origin: "Egypt", authorised: false },
     { name: "BituNil", origin: "Egypt", authorised: false },

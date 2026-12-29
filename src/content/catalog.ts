@@ -80,16 +80,16 @@ export const CATEGORIES: Category[] = [
 export const FALLBACK_CATEGORY = "more-materials";
 
 /**
- * Keyed by product SKU in the database.
+ * Keyed by the product SKU. "P" and "F" in the SKUs are the reinforcement, as
+ * printed on the rolls: POLYESTER and FG (fibreglass).
  *
- * To confirm with the business: what "P" and "F" stand for in the SKUs. In bitumen
- * membranes they usually mean the carrier, polyester (P) and fibreglass (F). Until
- * confirmed, the names use the letters only and make no claim about the carrier.
+ * Photos in /images/stock are SSG's own stock. A photo must match the product:
+ * don't show a roll labelled FG on a polyester product, or the other way round.
  */
 export const PRODUCT_CONTENT: Record<string, ProductContent> = {
   "2MM_P": {
     slug: "2mm-p",
-    displayName: "Bitumen membrane P · 2 mm",
+    displayName: "Polyester membrane · 2 mm",
     category: "waterproofing-membranes",
     kind: "membrane",
     thicknessMm: 2,
@@ -98,13 +98,14 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     uses: ["Base layer", "Wet areas", "Under screed"],
     specs: [
       { label: "Thickness", value: "2 mm" },
+      { label: "Reinforcement", value: "Polyester" },
       { label: "Application", value: "Torch-on" },
     ],
-    image: MEMBRANE_ROLL,
+    image: { src: "/images/stock/membrane-2mm-pallet.jpg", alt: "Pallet of 2 mm Insutech membrane rolls" },
   },
   "3MM_P": {
     slug: "3mm-p",
-    displayName: "Bitumen membrane P · 3 mm",
+    displayName: "Polyester membrane · 3 mm",
     category: "waterproofing-membranes",
     kind: "membrane",
     thicknessMm: 3,
@@ -113,13 +114,14 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     uses: ["Flat roofs", "Terraces", "Balconies"],
     specs: [
       { label: "Thickness", value: "3 mm" },
+      { label: "Reinforcement", value: "Polyester" },
       { label: "Application", value: "Torch-on" },
     ],
-    image: MEMBRANE_ROLL,
+    image: { src: "/images/stock/membrane-3mm-polyester.jpg", alt: "Rows of 3 mm polyester Insutech membrane rolls in stock" },
   },
   "4MM_P": {
     slug: "4mm-p",
-    displayName: "Bitumen membrane P · 4 mm",
+    displayName: "Polyester membrane · 4 mm",
     category: "waterproofing-membranes",
     kind: "membrane",
     thicknessMm: 4,
@@ -128,13 +130,14 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     uses: ["Basements", "Foundations", "Podiums", "Trafficked roofs"],
     specs: [
       { label: "Thickness", value: "4 mm" },
+      { label: "Reinforcement", value: "Polyester" },
       { label: "Application", value: "Torch-on" },
     ],
-    image: MEMBRANE_ROLL,
+    image: { src: "/images/stock/membrane-4mm.jpg", alt: "4 mm Insutech membrane rolls in stock" },
   },
   "2MM_F": {
     slug: "2mm-f",
-    displayName: "Bitumen membrane F · 2 mm",
+    displayName: "Fibreglass membrane · 2 mm",
     category: "waterproofing-membranes",
     kind: "membrane",
     thicknessMm: 2,
@@ -143,9 +146,10 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
     uses: ["Wet areas", "Under tiles", "Protected roofs"],
     specs: [
       { label: "Thickness", value: "2 mm" },
+      { label: "Reinforcement", value: "Fibreglass (FG)" },
       { label: "Application", value: "Torch-on" },
     ],
-    image: MEMBRANE_ROLL,
+    image: { src: "/images/stock/membrane-2mm-fibreglass.jpg", alt: "2 mm fibreglass (FG) Insutech membrane rolls" },
   },
   "3M_MINERAL": {
     slug: "3m-mineral",

@@ -287,7 +287,7 @@ export default async function HomePage() {
 
       {/* How ordering works */}
       <section className="s-section s-steps-band" aria-labelledby="steps-title">
-        <ParallaxImage src="/images/site/materials-truck.jpg" alt="" className="s-band-bg" strength={18} />
+        <ParallaxImage src="/images/stock/container-yard.jpg" alt="" className="s-band-bg" strength={18} />
         <div className="s-band-shade" aria-hidden="true" />
         <div className="s-wrap s-band-content">
           <SectionHead

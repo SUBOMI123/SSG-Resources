@@ -8,7 +8,6 @@ Licence: https://www.pexels.com/license/
 | File | Source |
 | --- | --- |
 | site/site-team.jpg | https://www.pexels.com/photo/construction-workers-on-the-building-site-10202865/ |
-| site/materials-truck.jpg | https://www.pexels.com/photo/truck-with-open-back-door-19589425/ |
 | site/foundation-pour.jpg | https://www.pexels.com/photo/man-working-at-construction-site-26107201/ (Piotr Jachowicz) |
 | site/town-rooftops.jpg | https://www.pexels.com/photo/top-view-of-houses-and-building-roofs-3172830/ |
 | site/blockwork.jpg | https://www.pexels.com/photo/a-construction-worker-using-a-hammer-on-concrete-wall-11977314/ |
@@ -32,3 +31,7 @@ These come from insutech-eg.com. A reseller usually may show the maker's product
 Photos of your own warehouse, stacked pallets, your truck loading and your customers' finished roofs will do more for trust than any stock photo. Use landscape shots at least 1600 px wide.
 
 | brand/ssg-logo.svg, brand/ssg-logo-light.svg | Traced from the SSG Global Resources letterhead (company's own logo) |
+
+## SSG's own photos
+
+`stock/*.jpg`: photos of SSG Global Resources' own stock (containers, warehouse, rolls), supplied by the owner. Resized and stripped of metadata. Keep each product photo matched to its product (the rolls are labelled POLYESTER or FG).
