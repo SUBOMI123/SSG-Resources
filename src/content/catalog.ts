@@ -70,6 +70,14 @@ export const CATEGORIES: Category[] = [
       "Primer goes on clean, dry concrete before any roll is laid. It seals the dust and gives the membrane something to grip. Order it with your membranes so the crew isn't waiting on site.",
   },
   {
+    slug: "coatings",
+    name: "Bitumen coatings",
+    short: "Bituminous emulsion in 15 and 20 kg pails, a protective coating for waterproofing.",
+    intro:
+      "INSUCOAT bituminous emulsion from Insutech, a protective coating for waterproofing systems. It comes in two types, water-base (WB) and rubberized water-base (RB), in 15 kg and 20 kg pails.",
+    image: { src: "/images/stock/warehouse-insucoat.jpg", alt: "INSUCOAT pails stacked in SSG's warehouse" },
+  },
+  {
     slug: "more-materials",
     name: "Bonds, thinners and tape",
     short: "Bonds, thinners and tape, supplied in trade quantities.",
@@ -197,6 +205,21 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = {
       { label: "Brand", value: "BituNil" },
     ],
     image: { src: "/images/stock/bitunil-4mm.jpg", alt: "Stacked 4 mm BituNil membrane rolls in stock" },
+  },
+  INSUCOAT: {
+    slug: "insucoat",
+    displayName: "INSUCOAT bituminous emulsion",
+    category: "coatings",
+    kind: "other",
+    unit: "pail",
+    summary: "Insutech's bituminous emulsion, a protective coating for waterproofing systems, in water-base and rubberized types.",
+    uses: ["Waterproof coating"],
+    specs: [
+      { label: "Types", value: "WB (water-base), RB (rubberized water-base)" },
+      { label: "Pail sizes", value: "15 kg, 20 kg" },
+      { label: "Brand", value: "Insutech" },
+    ],
+    image: { src: "/images/stock/truck-insucoat.jpg", alt: "INSUCOAT bituminous emulsion pails loaded on a truck" },
   },
   // To confirm with the business: what Ace Bond, Ace Thinner and Bros Tape are for.
   // Until then the entries state only the name and pack size, as in SSG's stock report.

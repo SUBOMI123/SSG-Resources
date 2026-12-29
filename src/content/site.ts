@@ -44,7 +44,7 @@ export const site: SiteFacts = {
   name: "SSG Global Resources",
   legalName: "SSG Global Resources Limited",
   description:
-    "Wholesale supplier of bitumen waterproofing membranes, mineral-finish roofing rolls and primers in Nigeria. Trade quotes for contractors, developers and building-material stores.",
+    "Wholesale supplier of bitumen waterproofing membranes, mineral-finish roofing rolls, primers and bitumen coatings in Nigeria. Trade quotes for contractors, developers and building-material stores.",
   streetAddress: null,
   city: null,
   state: null,
