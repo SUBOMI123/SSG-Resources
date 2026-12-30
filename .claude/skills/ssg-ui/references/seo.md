@@ -12,7 +12,7 @@ Buyers search for the material and often a place: "waterproofing membrane suppli
 - **Sitemap:** home, catalogue, categories with products, products, solutions, trade, quote, delivery, contact.
 - **Structured data** (`components/store/JsonLd.tsx`):
   - `Organization` (or `WholesaleStore` when `site.ts` has an address) on the home page.
-  - `Product` without `Offer` (prices are quoted, not published). No ratings or reviews unless real.
+  - `ItemPage` on product pages, not `Product`. Google flags `Product` without a price, review or rating as invalid in Search Console, and SSG publishes no prices. Never add a price, rating or review that isn't real.
   - `BreadcrumbList` on inner pages.
 - **Open Graph:** `(store)/opengraph-image.tsx` (photo + headline) and `/og/products/[slug]` (name, range, summary). These are the WhatsApp link previews.
 - **Speed:** self-hosted font, `next/image` with `sizes` everywhere, no third-party scripts.
