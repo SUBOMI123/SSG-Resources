@@ -59,28 +59,25 @@ export function organizationData(): Record<string, unknown> {
   return base;
 }
 
+/**
+ * Product pages are marked up as an ItemPage, not a schema.org Product. Google treats
+ * Product markup as a request for product rich results, which need a price, reviews or
+ * a rating, and flags pages without one as invalid. SSG quotes prices instead of
+ * publishing them and has no reviews, so Product would always fail. Never add a price,
+ * review or rating here that isn't real: fake review markup earns a manual penalty.
+ */
 export function productData(product: StoreProduct): Record<string, unknown> {
   const url = absoluteUrl(`/products/${product.slug}`);
   return {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${url}#product`,
+    "@type": "ItemPage",
+    "@id": `${url}#page`,
     name: product.name,
-    sku: product.sku,
     description: product.summary || product.category.intro,
-    category: product.category.name,
     url,
-    image: product.image ? absoluteUrl(product.image.src) : absoluteUrl(`/og/products/${product.slug}`),
-    // Wholesale prices are quoted, not published, so there is no Offer price here.
-    ...(product.specs.length
-      ? {
-          additionalProperty: product.specs.map((spec) => ({
-            "@type": "PropertyValue",
-            name: spec.label,
-            value: spec.value,
-          })),
-        }
-      : {}),
+    primaryImageOfPage: product.image ? absoluteUrl(product.image.src) : absoluteUrl(`/og/products/${product.slug}`),
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    publisher: { "@id": absoluteUrl("/#organization") },
   };
 }
 
